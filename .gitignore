@@ -18,3 +18,8 @@ Microkernel-core-Dominio/target/
 Microkernel-core-Dominio/.*
 Microkernel-core-Infra/target/
 Microkernel-core-Infra/.*
+/Domain/target/
+/Restaurant-Client/nbproject/private/
+/Application/target/
+/Infraestructure/target/
+/Restaurant-Client/target/
