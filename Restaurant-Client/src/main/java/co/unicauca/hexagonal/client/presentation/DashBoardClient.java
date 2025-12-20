@@ -97,7 +97,7 @@ public class DashBoardClient extends JFrame {
         tblPedidosEstado = new javax.swing.JTable();
         btnCerrarSesion2 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
 
         pstFrmPrnCli.setBackground(new java.awt.Color(30, 100, 85));
 

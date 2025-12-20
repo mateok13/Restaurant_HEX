@@ -134,7 +134,7 @@ public class DashBoardAdministrator extends JFrame {
         jScrollPane3 = new javax.swing.JScrollPane();
         tblPedidos = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
 
         jtpPestanias.setBackground(new java.awt.Color(30, 100, 85));
         jtpPestanias.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -233,7 +233,7 @@ public class DashBoardAdministrator extends JFrame {
         pnlInicio.setLayout(pnlInicioLayout);
         pnlInicioLayout.setHorizontalGroup(
             pnlInicioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlInfoUsuario, javax.swing.GroupLayout.DEFAULT_SIZE, 834, Short.MAX_VALUE)
+            .addComponent(pnlInfoUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, 834, Short.MAX_VALUE)
         );
         pnlInicioLayout.setVerticalGroup(
             pnlInicioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -708,13 +708,7 @@ public class DashBoardAdministrator extends JFrame {
                     break;
                 }
             }
-        } catch (ClassNotFoundException ex) {
-            this.manageResultIntPort.mapperResultExceptionInLogger(this.getName(), ex);
-        } catch (InstantiationException ex) {
-            this.manageResultIntPort.mapperResultExceptionInLogger(this.getName(), ex);
-        } catch (IllegalAccessException ex) {
-            this.manageResultIntPort.mapperResultExceptionInLogger(this.getName(), ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | javax.swing.UnsupportedLookAndFeelException ex) {
             this.manageResultIntPort.mapperResultExceptionInLogger(this.getName(), ex);
         }
     }

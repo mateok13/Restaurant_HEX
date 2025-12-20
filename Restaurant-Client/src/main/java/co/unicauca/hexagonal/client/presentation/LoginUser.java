@@ -11,6 +11,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import static co.unicauca.hexagonal.infraestructure.output.common.Utility.decrypt;
 
 /**
@@ -214,6 +215,14 @@ public class LoginUser extends JFrame {
             public void windowClosed(WindowEvent e) {
                 setVisible(true);
                 enableButtonLogin();
+            }
+
+            @Override
+            public void windowClosing(WindowEvent e) {
+                int option = manageResultIntPort.showMessageSuccesWithResponseAction("Confirm Exit", "Are you sure you want to exit?");
+                if (option == JOptionPane.YES_OPTION) {
+                    e.getWindow().dispose();
+                }
             }
         };
     }
