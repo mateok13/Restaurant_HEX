@@ -11,11 +11,4 @@
         <exec.mainClass>co.unicauca.hexagonal.Dominio</exec.mainClass>
     </properties>
     <name>Domain</name>
-    <dependencies>
-        <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>Application</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-    </dependencies>
 </project>

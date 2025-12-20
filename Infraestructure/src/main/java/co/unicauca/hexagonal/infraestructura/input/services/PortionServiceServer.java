@@ -1,7 +1,7 @@
 package co.unicauca.hexagonal.infraestructura.input.services;
 
-import co.unicauca.hexagonal.application.input.PortionCaseUseIntPort;
-import co.unicauca.hexagonal.domain.caseuses.PortionCaseUseAdapter;
+import co.unicauca.hexagonal.domain.caseuses.PortionCaseUseIntPort;
+import co.unicauca.hexagonal.application.input.PortionCaseUseAdapter;
 import co.unicauca.hexagonal.domain.models.PortionDay;
 import co.unicauca.hexagonal.infraestructure.input.common.FactoryRepository;
 import co.unicauca.hexagonal.infraestructure.output.common.Protocol;

@@ -1,6 +1,6 @@
-package co.unicauca.hexagonal.domain.caseuses;
+package co.unicauca.hexagonal.application.input;
 
-import co.unicauca.hexagonal.application.input.ClientCaseUseIntPort;
+import co.unicauca.hexagonal.domain.caseuses.ClientCaseUseIntPort;
 import co.unicauca.hexagonal.application.output.ClientGatewayIntPort;
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.domain.models.Client;

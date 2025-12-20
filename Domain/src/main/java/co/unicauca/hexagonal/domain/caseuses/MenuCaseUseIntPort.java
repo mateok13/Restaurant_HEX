@@ -1,4 +1,4 @@
-package co.unicauca.hexagonal.application.input;
+package co.unicauca.hexagonal.domain.caseuses;
 
 import co.unicauca.hexagonal.domain.models.DayOfWeekEnum;
 import co.unicauca.hexagonal.domain.models.MenuDay;

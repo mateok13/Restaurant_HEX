@@ -41,24 +41,24 @@ public class Utility {
     }
     
     public static <T> String convertDtoToJson(T requestDto) {
-        Gson gson = new Gson();
+        Gson gson = GsonConfig.getInstance();
         String requestJson = gson.toJson(requestDto);
         return requestJson;
     }
     
     public static <T> String convertDtoToJson(T requestDto, Type type) {
-        Gson gson = new Gson();
+        Gson gson = GsonConfig.getInstance();
         String requestJson = gson.toJson(requestDto, type);
         return requestJson;
     }
     
     public static <T> T convertJsonToDTo(String responseJson, Type type) {
-        Gson gson = new Gson();
+        Gson gson = GsonConfig.getInstance();
         return gson.fromJson(responseJson, type);
     }
     
     public static <T> T convertJsonToDTo(String responseJson, Class<T> type) {
-        Gson gson = new Gson();
+        Gson gson = GsonConfig.getInstance();
         return gson.fromJson(responseJson, type);
     }
     

@@ -1,4 +1,4 @@
-package co.unicauca.hexagonal.application.input;
+package co.unicauca.hexagonal.domain.caseuses;
 
 import co.unicauca.hexagonal.domain.models.CartShop;
 import java.util.List;

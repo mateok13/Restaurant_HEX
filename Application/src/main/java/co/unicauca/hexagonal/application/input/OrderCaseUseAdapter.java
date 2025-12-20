@@ -1,6 +1,6 @@
-package co.unicauca.hexagonal.domain.caseuses;
+package co.unicauca.hexagonal.application.input;
 
-import co.unicauca.hexagonal.application.input.OrderCaseUseIntPort;
+import co.unicauca.hexagonal.domain.caseuses.OrderCaseUseIntPort;
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.application.output.OrderGatewayIntPort;
 import co.unicauca.hexagonal.domain.models.DishSpecialOrder;

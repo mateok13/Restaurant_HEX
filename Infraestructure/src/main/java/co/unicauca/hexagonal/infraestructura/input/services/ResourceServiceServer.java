@@ -1,7 +1,7 @@
 package co.unicauca.hexagonal.infraestructura.input.services;
 
-import co.unicauca.hexagonal.application.input.ResourceCaseUseIntPort;
-import co.unicauca.hexagonal.domain.caseuses.ResourceCaseUseAdapter;
+import co.unicauca.hexagonal.domain.caseuses.ResourceCaseUseIntPort;
+import co.unicauca.hexagonal.application.input.ResourceCaseUseAdapter;
 import co.unicauca.hexagonal.domain.models.Resource;
 import co.unicauca.hexagonal.infraestructure.input.common.FactoryRepository;
 import co.unicauca.hexagonal.infraestructure.output.common.Protocol;

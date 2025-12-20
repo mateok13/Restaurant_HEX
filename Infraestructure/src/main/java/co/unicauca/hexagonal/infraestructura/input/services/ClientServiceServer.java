@@ -1,7 +1,7 @@
 package co.unicauca.hexagonal.infraestructura.input.services;
 
-import co.unicauca.hexagonal.application.input.ClientCaseUseIntPort;
-import co.unicauca.hexagonal.domain.caseuses.ClientCaseUseAdapter;
+import co.unicauca.hexagonal.domain.caseuses.ClientCaseUseIntPort;
+import co.unicauca.hexagonal.application.input.ClientCaseUseAdapter;
 import co.unicauca.hexagonal.domain.models.Client;
 import co.unicauca.hexagonal.domain.models.ClientCryptography;
 import co.unicauca.hexagonal.domain.repositorys.IClientRepository;

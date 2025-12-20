@@ -1,7 +1,7 @@
-package co.unicauca.hexagonal.domain.caseuses;
+package co.unicauca.hexagonal.application.input;
 
 import co.unicauca.hexagonal.domain.models.DishSpecial;
-import co.unicauca.hexagonal.application.input.DishSpecialCaseUseIntPort;
+import co.unicauca.hexagonal.domain.caseuses.DishSpecialCaseUseIntPort;
 import co.unicauca.hexagonal.application.output.DishSpecialGatewayIntPort;
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 

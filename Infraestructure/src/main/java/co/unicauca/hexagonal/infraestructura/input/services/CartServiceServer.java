@@ -1,7 +1,7 @@
 package co.unicauca.hexagonal.infraestructura.input.services;
 
-import co.unicauca.hexagonal.application.input.CartCaseUseIntPort;
-import co.unicauca.hexagonal.domain.caseuses.CartCaseUseAdapter;
+import co.unicauca.hexagonal.domain.caseuses.CartCaseUseIntPort;
+import co.unicauca.hexagonal.application.input.CartCaseUseAdapter;
 import co.unicauca.hexagonal.domain.models.CartShop;
 import co.unicauca.hexagonal.domain.models.Order;
 import co.unicauca.hexagonal.domain.repositorys.ICartRepository;

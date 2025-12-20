@@ -1,6 +1,6 @@
-package co.unicauca.hexagonal.domain.caseuses;
+package co.unicauca.hexagonal.application.input;
 
-import co.unicauca.hexagonal.application.input.RestaurantCaseUseIntPort;
+import co.unicauca.hexagonal.domain.caseuses.RestaurantCaseUseIntPort;
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.application.output.RestaurantGatewayIntPort;
 import co.unicauca.hexagonal.domain.models.Restaurant;

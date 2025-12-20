@@ -1,6 +1,6 @@
-package co.unicauca.hexagonal.domain.caseuses;
+package co.unicauca.hexagonal.application.input;
 
-import co.unicauca.hexagonal.application.input.ResourceCaseUseIntPort;
+import co.unicauca.hexagonal.domain.caseuses.ResourceCaseUseIntPort;
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.application.output.ResourceGatewayIntPort;
 import co.unicauca.hexagonal.domain.models.Resource;

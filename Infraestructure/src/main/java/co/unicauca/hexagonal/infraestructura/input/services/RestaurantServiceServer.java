@@ -1,7 +1,7 @@
 package co.unicauca.hexagonal.infraestructura.input.services;
 
-import co.unicauca.hexagonal.application.input.RestaurantCaseUseIntPort;
-import co.unicauca.hexagonal.domain.caseuses.RestaurantCaseUseAdapter;
+import co.unicauca.hexagonal.domain.caseuses.RestaurantCaseUseIntPort;
+import co.unicauca.hexagonal.application.input.RestaurantCaseUseAdapter;
 import co.unicauca.hexagonal.domain.models.Restaurant;
 import co.unicauca.hexagonal.infraestructure.input.common.FactoryRepository;
 import co.unicauca.hexagonal.infraestructure.output.common.Protocol;

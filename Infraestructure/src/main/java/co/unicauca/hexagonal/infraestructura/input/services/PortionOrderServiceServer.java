@@ -1,7 +1,7 @@
 package co.unicauca.hexagonal.infraestructura.input.services;
 
-import co.unicauca.hexagonal.application.input.OrderCaseUseIntPort;
-import co.unicauca.hexagonal.domain.caseuses.OrderCaseUseAdapter;
+import co.unicauca.hexagonal.domain.caseuses.OrderCaseUseIntPort;
+import co.unicauca.hexagonal.application.input.OrderCaseUseAdapter;
 import co.unicauca.hexagonal.domain.models.PortionOrder;
 import co.unicauca.hexagonal.infraestructure.input.common.FactoryRepository;
 import co.unicauca.hexagonal.infraestructure.output.common.Protocol;

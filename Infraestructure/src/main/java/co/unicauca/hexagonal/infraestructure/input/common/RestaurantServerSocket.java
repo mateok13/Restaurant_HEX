@@ -90,10 +90,10 @@ public class RestaurantServerSocket implements Runnable {
      * arranca el servidor y hace la estructura completa
      */
     public void start() {
-        openPort();
+        this.openPort();
         while (true) {
-            waitToClient();
-            throwThread();
+            this.waitToClient();
+            this.throwThread();
         }
     }
 
@@ -104,11 +104,11 @@ public class RestaurantServerSocket implements Runnable {
     public void run() {
         try {
             //crea el flujo de datos, inicializa input y output, entrada y salida de datos
-            createStreams();
+            this.createStreams();
             //crea el flujo de datos para la lectura del socket
-            readStream();
+            this.readStream();
             //cierra flujo
-            closeStream();
+            this.closeStream();
         } catch (IOException ex) {
             Logger.getLogger(RestaurantServerSocket.class.getName()).log(Level.SEVERE, "Eror al leer el flujo", ex);
         }
@@ -129,13 +129,13 @@ public class RestaurantServerSocket implements Runnable {
      * lee el flujo del socket
      */
     private void readStream() {
-        if (input.hasNextLine()) {//verifica si hay contenido en el flujo de entrada
-            String request = input.nextLine();
+        if (this.input.hasNextLine()) {//verifica si hay contenido en el flujo de entrada
+            String request = this.input.nextLine();
             processRequest(request);
         } else {
-            output.flush();
-            String errorJson = generateErrorJson();
-            output.println(errorJson);
+            this.output.flush();
+            String errorJson = this.generateErrorJson();
+            this.output.println(errorJson);
         }
     }
 
@@ -160,7 +160,7 @@ public class RestaurantServerSocket implements Runnable {
             }
         }
         
-        output.println(generateErrorJson());
+        output.println(this.generateErrorJson());
     }
     
     /**

@@ -1,6 +1,6 @@
-package co.unicauca.hexagonal.domain.caseuses;
+package co.unicauca.hexagonal.application.input;
 
-import co.unicauca.hexagonal.application.input.CartCaseUseIntPort;
+import co.unicauca.hexagonal.domain.caseuses.CartCaseUseIntPort;
 import co.unicauca.hexagonal.application.output.CartGatewayIntPort;
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.domain.models.CartShop;

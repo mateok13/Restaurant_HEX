@@ -1,7 +1,7 @@
 package co.unicauca.hexagonal.infraestructura.input.services;
 
-import co.unicauca.hexagonal.application.input.MenuCaseUseIntPort;
-import co.unicauca.hexagonal.domain.caseuses.MenuCaseUseAdapter;
+import co.unicauca.hexagonal.domain.caseuses.MenuCaseUseIntPort;
+import co.unicauca.hexagonal.application.input.MenuCaseUseAdapter;
 import co.unicauca.hexagonal.domain.models.MenuDay;
 import co.unicauca.hexagonal.domain.models.MenuSpecial;
 import co.unicauca.hexagonal.infraestructure.input.common.FactoryRepository;
