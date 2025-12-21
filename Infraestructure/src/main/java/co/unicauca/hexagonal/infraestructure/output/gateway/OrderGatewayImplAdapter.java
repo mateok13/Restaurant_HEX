@@ -63,7 +63,7 @@ public class OrderGatewayImplAdapter implements OrderGatewayIntPort {
         if (delivery == null)
             return 0;
         
-        var plugin = this.getPluginByRestaurant(delivery.getResCode());
+        var plugin = this.getPluginByRestaurant(delivery.getRestaurantCode());
         return plugin.getCostDomicilie(delivery);
     }
 
@@ -73,7 +73,7 @@ public class OrderGatewayImplAdapter implements OrderGatewayIntPort {
         if (delivery == null) 
             return 0;
         
-        var plugin = this.getPluginByRestaurant(delivery.getResCode());
+        var plugin = this.getPluginByRestaurant(delivery.getRestaurantCode());
         return plugin.getRestaurantTax(delivery);
     }
 

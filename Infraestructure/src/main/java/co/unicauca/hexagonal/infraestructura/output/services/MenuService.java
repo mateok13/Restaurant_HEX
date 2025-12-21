@@ -38,7 +38,7 @@ public class MenuService extends ManageAccessSocket {
     public List<MenuSpecial> getMenuBySpecial(int idRestaurant) {
         List<MenuSpecial> listMenuSpecial = null;
         MenuDay menu = new MenuDay();
-        menu.setResId(idRestaurant);
+        menu.setIdRestaurant(idRestaurant);
         menu.setTypeMenu("MenuSpecial");
         var protocolRequest = new Protocol<MenuDay>();
         protocolRequest.setAction("GET");
@@ -57,7 +57,7 @@ public class MenuService extends ManageAccessSocket {
     public List<MenuDay> getMenuAllDay(int idRestaurant) {
         List<MenuDay> listMenuAllDay = null;
         MenuDay menu = new MenuDay();
-        menu.setResId(idRestaurant);
+        menu.setIdRestaurant(idRestaurant);
         menu.setTypeMenu("MenuDay");
         var protocolRequest = new Protocol<MenuDay>();
         protocolRequest.setAction("GET");

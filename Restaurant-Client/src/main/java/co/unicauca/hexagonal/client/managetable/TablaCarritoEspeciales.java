@@ -60,10 +60,10 @@ public class TablaCarritoEspeciales {
                 btnDisminuir.setName("Disminuir");
                 var btnEliminar = new JButton("Eliminar");
                 btnEliminar.setName("Eliminar");
-                informacion[x][ID] = carritoE.get(x).getIdCarrito() + "";
-                informacion[x][NOMBRE] = carritoE.get(x).getNombre() + "";
-                informacion[x][PRECIO] = carritoE.get(x).getPrecio() + "";
-                informacion[x][CANTIDAD] = carritoE.get(x).getCantidad() + "";
+                informacion[x][ID] = carritoE.get(x).getIdCartShop() + "";
+                informacion[x][NOMBRE] = carritoE.get(x).getName() + "";
+                informacion[x][PRECIO] = carritoE.get(x).getPrice() + "";
+                informacion[x][CANTIDAD] = carritoE.get(x).getQuantity() + "";
                 informacion[x][AUMENTAR] = btnAumentar;
                 informacion[x][DISMINUIR] = btnDisminuir;
                 informacion[x][ELIMINAR] = btnEliminar;

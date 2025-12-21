@@ -9,38 +9,40 @@ public class Delivery {
     /**
      * precio de envio
      */
-    private double precio;
+    private double price;
+    
     /**
      * distacia
      */
     private double distance;
+    
     /**
      * codigo de agrupacion 
      */
-    private String resCode;
+    private String restaurantCode;
     
     /**
      * Constructor Parametrizado
-     * @param precio
+     * @param price
      * @param distance
-     * @param resCode 
+     * @param restaurantCode 
      */
-    public Delivery(double precio, double distance, String resCode) {
-        this.precio = precio;
+    public Delivery(double price, double distance, String restaurantCode) {
+        this.price = price;
         this.distance = distance;
-        this.resCode = resCode;
+        this.restaurantCode = restaurantCode;
     }
     
     /**
      * Getter y setter
      * @return 
      */
-    public double getPrecio() {
-        return precio;
+    public double getPrice() {
+        return price;
     }
 
-    public void setPrecio(int precio) {
-        this.precio = precio;
+    public void setPrice(int price) {
+        this.price = price;
     }
 
     public double getDistance() {
@@ -51,11 +53,11 @@ public class Delivery {
         this.distance = distance;
     }
 
-    public String getResCode() {
-        return resCode;
+    public String getRestaurantCode() {
+        return restaurantCode;
     }
 
-    public void setResCode(String resCode) {
-        this.resCode = resCode;
+    public void setRestaurantCode(String restaurantCode) {
+        this.restaurantCode = restaurantCode;
     } 
 }

@@ -66,11 +66,11 @@ public class TablaRaciones {
                 var btnEliminar = new JButton("eliminar");
                 btnEliminar.setName("eliminar");
                 btnEliminar.setEnabled(true);
-                informacion[x][ID] = raciones.get(x).getRacId() + "";
-                informacion[x][NOMBRE] = raciones.get(x).getNombre() + "";
-                informacion[x][TIPO] = raciones.get(x).getTipo() + "";
-                informacion[x][PRECIO] = raciones.get(x).getPrecio() + "";
-                informacion[x][DIA] = raciones.get(x).getMenuId() + "";
+                informacion[x][ID] = raciones.get(x).getIdPortionDay() + "";
+                informacion[x][NOMBRE] = raciones.get(x).getName() + "";
+                informacion[x][TIPO] = raciones.get(x).getCategoryPortion() + "";
+                informacion[x][PRECIO] = raciones.get(x).getPrice() + "";
+                informacion[x][DIA] = raciones.get(x).getIdMenuDay() + "";
                 informacion[x][MODIFICAR] = btnModificar;
                 informacion[x][ELIMINAR] = btnEliminar;
             }

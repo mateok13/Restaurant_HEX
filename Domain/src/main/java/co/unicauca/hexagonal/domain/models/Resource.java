@@ -6,45 +6,49 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class Resource {
+    
     /**
      * nombre del recurso o identificador
      */
-    private String nombre;
+    private String name;
+    
     /**
      * contenido del recuro en un arreglo de bytes
      */
-    private byte[] recurso;
+    private byte[] resource;
 
     /**
      * constructor por defecto
      */
     public Resource() {}
+    
     /**
      * constructor parametrizado
-     * @param nombre nombre del recurso
-     * @param recurso contenido en bytes
+     * @param name nombre del recurso
+     * @param resource contenido en bytes
      */
-    public Resource(String nombre, byte[] recurso) {
-        this.nombre = nombre;
-        this.recurso = recurso;
+    public Resource(String name, byte[] resource) {
+        this.name = name;
+        this.resource = resource;
     }
+    
     /**
      * Getter y setter
      * @return 
      */
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public byte[] getRecurso() {
-        return recurso;
+    public byte[] getResource() {
+        return resource;
     }
 
-    public void setRecurso(byte[] recurso) {
-        this.recurso = recurso;
+    public void setResource(byte[] resource) {
+        this.resource = resource;
     }   
 }

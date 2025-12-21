@@ -8,14 +8,16 @@ import java.util.List;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class MenuSpecial {
+    
     /**
      * identificador del menu
      */
-    private int id;
+    private int idMenuSpecial;
+    
     /**
      * identificador del restaurante al que esta asociado
      */
-    private int res_id;
+    private int idRestaurant;
     
     private List<DishSpecial> dishSpecials;
     
@@ -23,12 +25,12 @@ public class MenuSpecial {
 
     /**
      * constructor parametrizado
-     * @param id identificador del menu
-     * @param res_id identificador del restaurante al que esta asociado
+     * @param idMenuSpecial identificador del menu
+     * @param idRestaurant identificador del restaurante al que esta asociado
      */
-    public MenuSpecial(int id, int res_id) {
-        this.id = id;
-        this.res_id = res_id;
+    public MenuSpecial(int idMenuSpecial, int idRestaurant) {
+        this.idMenuSpecial = idMenuSpecial;
+        this.idRestaurant = idRestaurant;
         this.dishSpecials = new ArrayList<>();
     }
 
@@ -36,20 +38,20 @@ public class MenuSpecial {
      * Getter y setter
      * @return 
      */
-    public int getId() {
-        return id;
+    public int getIdMenuSpecial() {
+        return idMenuSpecial;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setIdMenuSpecial(int idMenuSpecial) {
+        this.idMenuSpecial = idMenuSpecial;
     }
 
-    public int getRes_id() {
-        return res_id;
+    public int getIdRestaurant() {
+        return idRestaurant;
     }
 
-    public void setRes_id(int res_id) {
-        this.res_id = res_id;
+    public void setIdRestaurant(int idRestaurant) {
+        this.idRestaurant = idRestaurant;
     } 
     
     public List<DishSpecial> getDishSpecials() {

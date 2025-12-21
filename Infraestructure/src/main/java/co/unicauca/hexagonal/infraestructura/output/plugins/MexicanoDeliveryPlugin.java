@@ -22,7 +22,7 @@ public class MexicanoDeliveryPlugin implements IDeliveryPlugin {
 
     @Override
     public int getRestaurantTax(Delivery delivery) {
-        double sumaOrder = delivery.getPrecio();
+        double sumaOrder = delivery.getPrice();
         
         int cost;
         

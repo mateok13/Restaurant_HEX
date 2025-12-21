@@ -48,10 +48,10 @@ public class TablaCarritoEspecialesCf {
         try {
             informacion=new Object[carritoE.size()][tamaño];
             for (var x = 0; x < informacion.length; x++) {
-                informacion[x][ID] = carritoE.get(x).getIdCarrito() + "";
-                informacion[x][NOMBRE] = carritoE.get(x).getNombre() + "";
-                informacion[x][PRECIO] = carritoE.get(x).getPrecio() + "";
-                informacion[x][CANTIDAD] = carritoE.get(x).getCantidad() + "";
+                informacion[x][ID] = carritoE.get(x).getIdCartShop() + "";
+                informacion[x][NOMBRE] = carritoE.get(x).getName() + "";
+                informacion[x][PRECIO] = carritoE.get(x).getPrice() + "";
+                informacion[x][CANTIDAD] = carritoE.get(x).getQuantity() + "";
             }
         } catch (Exception e) {
             System.out.println("Error al crear la tabla: "+e.getMessage());

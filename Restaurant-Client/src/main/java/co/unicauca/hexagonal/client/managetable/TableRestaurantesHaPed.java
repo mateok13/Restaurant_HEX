@@ -53,10 +53,10 @@ public class TableRestaurantesHaPed {
             for (var x = 0; x < informacion.length; x++) {
                 var btnPedir = new JButton("Pedir");
                 btnPedir.setName("Pedir");
-                informacion[x][ID] = restaurantes.get(x).getId() + "";
-                informacion[x][NOMBRE] = restaurantes.get(x).getNombre() + "";
-                informacion[x][CALLE] = restaurantes.get(x).getCalle() + "";
-                informacion[x][CARRERA] = restaurantes.get(x).getCarrera() + "";
+                informacion[x][ID] = restaurantes.get(x).getIdRestaurant() + "";
+                informacion[x][NOMBRE] = restaurantes.get(x).getName() + "";
+                informacion[x][CALLE] = restaurantes.get(x).getStreet() + "";
+                informacion[x][CARRERA] = restaurantes.get(x).getRace() + "";
                 informacion[x][PEDIR] = btnPedir;
             }
             

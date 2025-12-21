@@ -40,12 +40,12 @@ public class MenuServiceServer implements IProcessService {
         System.out.println("Process request before called service " + requestJson);
         List<MenuDay> responseDto = null;
         List<MenuSpecial> responseDtoSpecialList = null;
-        if (requestDto.getAction().equals("GET") && requestDto.getPayload().getDiaSem() != null && requestDto.getPayload().getTypeMenu().equals("MenuDay")) {
-            responseDto = this.menuCaseUseIntPort.getMenuByDay(requestDto.getPayload().getResId(), requestDto.getPayload().getDiaSem());
-        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getDiaSem() == null && requestDto.getPayload().getTypeMenu().equals("MenuDay")) {
-            responseDto = this.menuCaseUseIntPort.getMenuAllDay(requestDto.getPayload().getResId());
+        if (requestDto.getAction().equals("GET") && requestDto.getPayload().getDayOfWeek() != null && requestDto.getPayload().getTypeMenu().equals("MenuDay")) {
+            responseDto = this.menuCaseUseIntPort.getMenuByDay(requestDto.getPayload().getIdRestaurant(), requestDto.getPayload().getDayOfWeek());
+        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getDayOfWeek() == null && requestDto.getPayload().getTypeMenu().equals("MenuDay")) {
+            responseDto = this.menuCaseUseIntPort.getMenuAllDay(requestDto.getPayload().getIdRestaurant());
         } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getTypeMenu().equals("MenuSpecial")) {
-            responseDtoSpecialList = this.menuCaseUseIntPort.getMenuBySpecial(requestDto.getPayload().getResId());
+            responseDtoSpecialList = this.menuCaseUseIntPort.getMenuBySpecial(requestDto.getPayload().getIdRestaurant());
         }
         
         var responseJson = responseDto != null || responseDtoSpecialList != null 

@@ -44,7 +44,7 @@ public class UpdateDishSpecial extends JFrame {
         this.setInitialValuePathPhotoDishSpecial();
         this.txtId.setEnabled(false);
         this.btnActualizar.setEnabled(false);
-        this.btnQuitar.setEnabled(this.dishSpecialCurrent.getImagen() != null);
+        this.btnQuitar.setEnabled(this.dishSpecialCurrent.getImage() != null);
         this.txtRuta.setEnabled(false);
     }
 
@@ -286,16 +286,16 @@ public class UpdateDishSpecial extends JFrame {
 
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
         var dishSpecialUpdate = new DishSpecial();
-        dishSpecialUpdate.setNombre(this.txtNombre.getText());
-        dishSpecialUpdate.setDescripcion(this.txtDescripcion.getText());
-        dishSpecialUpdate.setPrecio(parseInt(this.txtPrecio.getText()));
-        dishSpecialUpdate.setMenuEsp(this.dishSpecialCurrent.getMenuEsp());
+        dishSpecialUpdate.setName(this.txtNombre.getText());
+        dishSpecialUpdate.setDescription(this.txtDescripcion.getText());
+        dishSpecialUpdate.setPrice(parseInt(this.txtPrecio.getText()));
+        dishSpecialUpdate.setIdMenuDishSpecial(this.dishSpecialCurrent.getIdMenuDishSpecial());
         
         if (!this.pathPhotoDishSpecialUpdate.isEmpty() && !this.pathPhotoDishSpecialUpdate.isBlank()) {
             var imageToByte = convertPhotoToByte(this.pathPhotoDishSpecialUpdate);
-            dishSpecialUpdate.setImagen(imageToByte);
+            dishSpecialUpdate.setImage(imageToByte);
         } else {
-            dishSpecialUpdate.setImagen(this.dishSpecialCurrent.getImagen());
+            dishSpecialUpdate.setImage(this.dishSpecialCurrent.getImage());
         }
         
         var dishSpecialUpdated = this.dishSpecialService.saveDishSpecial(dishSpecialUpdate);
@@ -333,7 +333,7 @@ public class UpdateDishSpecial extends JFrame {
 
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
         this.txtRuta.setText("imagen retirada");
-        this.dishSpecialCurrent.setImagen(null);
+        this.dishSpecialCurrent.setImage(null);
         this.enabledButtonUpdate();
     }//GEN-LAST:event_btnQuitarActionPerformed
 
@@ -347,9 +347,9 @@ public class UpdateDishSpecial extends JFrame {
                     (this.txtNombre.getText().isBlank()
                         || this.txtPrecio.getText().isBlank()
                         || this.txtDescripcion.getText().isBlank()) 
-                    || (this.txtNombre.getText().equals(this.dishSpecialCurrent.getNombre())
-                        && this.txtDescripcion.getText().equals(this.dishSpecialCurrent.getDescripcion())
-                        && this.txtPrecio.getText().equals(this.dishSpecialCurrent.getPrecio())
+                    || (this.txtNombre.getText().equals(this.dishSpecialCurrent.getName())
+                        && this.txtDescripcion.getText().equals(this.dishSpecialCurrent.getDescription())
+                        && this.txtPrecio.getText().equals(this.dishSpecialCurrent.getPrice())
                         && this.txtRuta.getText().isBlank()
                     )
                 ) 
@@ -357,19 +357,19 @@ public class UpdateDishSpecial extends JFrame {
     }
     
     private void fillFieldsData() {
-        this.txtId.setText(this.dishSpecialCurrent.getId_pe() + "");
-        this.txtNombre.setText(this.dishSpecialCurrent.getNombre());
-        this.txtPrecio.setText(this.dishSpecialCurrent.getPrecio() + "");
-        this.txtDescripcion.setText(this.dishSpecialCurrent.getDescripcion());
+        this.txtId.setText(this.dishSpecialCurrent.getIdDishSpecial() + "");
+        this.txtNombre.setText(this.dishSpecialCurrent.getName());
+        this.txtPrecio.setText(this.dishSpecialCurrent.getPrice() + "");
+        this.txtDescripcion.setText(this.dishSpecialCurrent.getDescription());
         this.lblImagen.setIcon(createIcon(
-                this.dishSpecialCurrent.getImagen() != null 
-                    ? this.dishSpecialCurrent.getImagen() 
+                this.dishSpecialCurrent.getImage() != null 
+                    ? this.dishSpecialCurrent.getImage() 
                     : this.resourceService.getResource("FOTONULA"), 
                 this.lblImagen.getWidth(), 
                 this.lblImagen.getHeight())
         );
-        this.txtRuta.setText(this.dishSpecialCurrent.getImagen() != null 
-                ? this.dishSpecialCurrent.getNombre() 
+        this.txtRuta.setText(this.dishSpecialCurrent.getImage() != null 
+                ? this.dishSpecialCurrent.getName() 
                 : "FOTONULA");
     }
     

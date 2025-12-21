@@ -25,7 +25,7 @@ public class DishSpecialRepository implements IDishSpecialRepository {
             var result = pstmt.executeQuery();
             while (result.next()) {
                 menuDishSpecialFound = new DishSpecial();
-                menuDishSpecialFound.setMenuEsp(result.getInt(1));
+                menuDishSpecialFound.setIdMenuDishSpecial(result.getInt(1));
                 menuDishSpecialFound.setRestaurantId(result.getInt(2));
             }
             System.out.println("getMenuSpecialByRestaurant: " + convertDtoToJson(menuDishSpecialFound));
@@ -47,11 +47,11 @@ public class DishSpecialRepository implements IDishSpecialRepository {
             String sql = "INSERT INTO platoespecial (mene_id, plae_nombre, plae_foto, plae_descripcion, plae_precio) "
                     + "VALUES (?, ?, ?, ?, ?)";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, dishSpecial.getMenuEsp());
-            pstmt.setString(2, dishSpecial.getNombre());
-            pstmt.setBytes(3, dishSpecial.getImagen());
-            pstmt.setString(4, dishSpecial.getDescripcion());
-            pstmt.setInt(5, dishSpecial.getPrecio());
+            pstmt.setInt(1, dishSpecial.getIdMenuDishSpecial());
+            pstmt.setString(2, dishSpecial.getName());
+            pstmt.setBytes(3, dishSpecial.getImage());
+            pstmt.setString(4, dishSpecial.getDescription());
+            pstmt.setInt(5, dishSpecial.getPrice());
             var result = pstmt.executeUpdate();
             System.out.println("saveDishSpecial: " + result);
             dishSpecialSaved = dishSpecial;
@@ -72,11 +72,11 @@ public class DishSpecialRepository implements IDishSpecialRepository {
             String sql = "UPDATE platoespecial SET mene_id = ?, plae_nombre = ?, plae_foto = ?, "
                     + "plae_descripcion = ?, plae_precio = ? WHERE plaeid = ?";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, dishSpecial.getMenuEsp());
-            pstmt.setString(2, dishSpecial.getNombre());
-            pstmt.setBytes(3, dishSpecial.getImagen());
-            pstmt.setString(4, dishSpecial.getDescripcion());
-            pstmt.setInt(5, dishSpecial.getPrecio());
+            pstmt.setInt(1, dishSpecial.getIdMenuDishSpecial());
+            pstmt.setString(2, dishSpecial.getName());
+            pstmt.setBytes(3, dishSpecial.getImage());
+            pstmt.setString(4, dishSpecial.getDescription());
+            pstmt.setInt(5, dishSpecial.getPrice());
             pstmt.setInt(6, idDishSpecial);
             var result = pstmt.executeUpdate();
             System.out.println("updateDishSpecial: " + result);

@@ -413,8 +413,8 @@ public class DashBoardOrder extends JFrame {
         
         var portionCurrent = this.listPortionsDay.get(row).getPortions().getFirst();
         
-        this.lblImagenRaciones.setIcon(createIcon(portionCurrent.getImagen() != null 
-                ? portionCurrent.getImagen()
+        this.lblImagenRaciones.setIcon(createIcon(portionCurrent.getImage() != null 
+                ? portionCurrent.getImage()
                 : this.resourceService.getResource("FOTONULA"), 
                 this.lblImagenRaciones.getWidth(), 
                 this.lblImagenRaciones.getHeight())
@@ -430,7 +430,7 @@ public class DashBoardOrder extends JFrame {
         if (!buttonCurrent.getName().equals("CarritoR"))
             return;
         
-        var portionOrderSaved = this.orderService.savePortionOrder(new PortionOrder(this.orderCurrent.getIdPedido(), portionCurrent.getRacId(), 1));
+        var portionOrderSaved = this.orderService.savePortionOrder(new PortionOrder(this.orderCurrent.getIdOrder(), portionCurrent.getIdPortionDay(), 1));
         if (portionOrderSaved == null) {
             this.manageResultIntPort.showMessageSuccesWithResponseAction("ERROR", "No se pudo agregar la racion al pedido");
             return;
@@ -453,8 +453,8 @@ public class DashBoardOrder extends JFrame {
         
         var dishSpecialCurrent = this.listDishSpecials.get(row).getDishSpecials().getFirst();
         
-        this.lblImagenPlatos.setIcon(createIcon(dishSpecialCurrent.getImagen() != null 
-                ? dishSpecialCurrent.getImagen()
+        this.lblImagenPlatos.setIcon(createIcon(dishSpecialCurrent.getImage() != null 
+                ? dishSpecialCurrent.getImage()
                 : this.resourceService.getResource("FOTONULA"), 
                 this.lblImagenPlatos.getWidth(), 
                 this.lblImagenPlatos.getHeight())
@@ -471,8 +471,8 @@ public class DashBoardOrder extends JFrame {
             return;
         
         var dishSpecialSaved = this.orderService.saveDishSpecialOrder(new DishSpecialOrder(
-                this.orderCurrent.getIdPedido(), 
-                dishSpecialCurrent.getMenuEsp(), 
+                this.orderCurrent.getIdOrder(), 
+                dishSpecialCurrent.getIdMenuDishSpecial(), 
                 1
         ));
         
@@ -485,7 +485,7 @@ public class DashBoardOrder extends JFrame {
     }//GEN-LAST:event_tblPlatosEspecialesMouseClicked
 
     private void btnConfirmarPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmarPedidoActionPerformed
-        if (this.orderCurrent.getIdPedido() == 0) {
+        if (this.orderCurrent.getIdOrder() == 0) {
             this.manageResultIntPort.returnResultExceptionsSystem("Error no se ha completado el pedido correctamente, verifique su pedido antes de confirmarlo");
             return;
         }
@@ -517,15 +517,15 @@ public class DashBoardOrder extends JFrame {
         var buttonCurrent = (JButton) valueCell;
         
         var portionOrderRequest = new PortionOrder();
-        portionOrderRequest.setCantidad(portionDayCartShop.getCantidad());
+        portionOrderRequest.setQuantity(portionDayCartShop.getQuantity());
         
         PortionOrder portionOrderResponse = null;
         boolean isDeletPortionOrder = false;
         
         if (buttonCurrent.getName().equals("Aumentar") || buttonCurrent.getName().equals("Disminuir")) {
-            portionOrderResponse = this.orderService.updatePortionOrder(portionOrderRequest, portionDayCartShop.getIdCarrito());
+            portionOrderResponse = this.orderService.updatePortionOrder(portionOrderRequest, portionDayCartShop.getIdCartShop());
         } else if (buttonCurrent.getName().equals("Eliminar")) {
-            isDeletPortionOrder = this.orderService.deletePortionOrder(portionDayCartShop.getIdCarrito());
+            isDeletPortionOrder = this.orderService.deletePortionOrder(portionDayCartShop.getIdCartShop());
         }
         
         if (portionOrderResponse == null && !isDeletPortionOrder) {
@@ -558,15 +558,15 @@ public class DashBoardOrder extends JFrame {
         var buttonCurrent = (JButton) valueCell;
         
         var dishSpecialOrderRequest = new DishSpecialOrder();
-        dishSpecialOrderRequest.setCantidad(dishSpecialCartShop.getCantidad());
+        dishSpecialOrderRequest.setQuantity(dishSpecialCartShop.getQuantity());
         
         DishSpecialOrder dishSpecialOrderResponse = null;
         boolean isDeleteDishSpecialOrder = false;
         
         if (buttonCurrent.getName().equals("Aumentar") || buttonCurrent.getName().equals("Disminuir")) {
-            dishSpecialOrderResponse = this.orderService.updateDishSpecialOrder(dishSpecialOrderRequest, dishSpecialCartShop.getIdCarrito());
+            dishSpecialOrderResponse = this.orderService.updateDishSpecialOrder(dishSpecialOrderRequest, dishSpecialCartShop.getIdCartShop());
         } else if (buttonCurrent.getName().equals("Eliminar")) {
-            isDeleteDishSpecialOrder = this.orderService.deleteDishSpecialOrder(dishSpecialCartShop.getIdCarrito());
+            isDeleteDishSpecialOrder = this.orderService.deleteDishSpecialOrder(dishSpecialCartShop.getIdCartShop());
         }
         
         if (dishSpecialOrderResponse == null && !isDeleteDishSpecialOrder) {
@@ -598,8 +598,8 @@ public class DashBoardOrder extends JFrame {
     
     private void serviceListarCarritoEspeciales() throws Exception {
         this.listDishSpecialChoose = this.cartShopService.getCartDishSpecialByClientOrder(
-                this.clientCurrent.getIdCliente(), 
-                this.orderCurrent.getIdPedido()
+                this.clientCurrent.getIdClient(), 
+                this.orderCurrent.getIdOrder()
         );
     }
     
@@ -610,8 +610,8 @@ public class DashBoardOrder extends JFrame {
     
     private void serviceListarCarritoRaciones() throws Exception {
         this.listPortionDayChoose = this.cartShopService.getCartPortionDayByClientOrder(
-                this.clientCurrent.getIdCliente(), 
-                this.orderCurrent.getIdPedido()
+                this.clientCurrent.getIdClient(), 
+                this.orderCurrent.getIdOrder()
         );
     }
     
@@ -622,7 +622,7 @@ public class DashBoardOrder extends JFrame {
     
     private void serviceListarRaciones() throws Exception {
         var dayOfWeekCurrent = dayOfWeekMapper.get(LocalDate.now().getDayOfWeek().getValue());
-        this.listPortionsDay = this.menuService.getMenuByDay(this.orderCurrent.getResId(), dayOfWeekCurrent);
+        this.listPortionsDay = this.menuService.getMenuByDay(this.orderCurrent.getIdRestaurant(), dayOfWeekCurrent);
     }
     
     public void crearTablaEspeciales() throws Exception {
@@ -631,7 +631,7 @@ public class DashBoardOrder extends JFrame {
     }
     
     private void serviceListarEspeciales() throws Exception {
-        this.listDishSpecials = this.menuService.getMenuBySpecial(this.orderCurrent.getResId());
+        this.listDishSpecials = this.menuService.getMenuBySpecial(this.orderCurrent.getIdRestaurant());
     }
     
     private void generateTableByType(String type) {

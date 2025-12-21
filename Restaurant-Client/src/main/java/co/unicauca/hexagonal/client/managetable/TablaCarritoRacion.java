@@ -60,10 +60,10 @@ public class TablaCarritoRacion {
                 btnDisminuir.setName("Disminuir");
                 var btnEliminar = new JButton("Eliminar");
                 btnEliminar.setName("Eliminar");
-                informacion[x][ID] = carritoR.get(x).getIdCarrito() + "";
-                informacion[x][NOMBRE] = carritoR.get(x).getNombre() + "";
-                informacion[x][PRECIO] = carritoR.get(x).getPrecio() + "";
-                informacion[x][CANTIDAD] = carritoR.get(x).getCantidad() + "";
+                informacion[x][ID] = carritoR.get(x).getIdCartShop() + "";
+                informacion[x][NOMBRE] = carritoR.get(x).getName() + "";
+                informacion[x][PRECIO] = carritoR.get(x).getPrice() + "";
+                informacion[x][CANTIDAD] = carritoR.get(x).getQuantity() + "";
                 informacion[x][AUMENTAR] = btnAumentar;
                 informacion[x][DISMINUIR] = btnDisminuir;
                 informacion[x][ELIMINAR] = btnEliminar;

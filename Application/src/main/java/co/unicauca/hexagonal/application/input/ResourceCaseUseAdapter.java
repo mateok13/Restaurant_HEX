@@ -31,6 +31,6 @@ public class ResourceCaseUseAdapter implements ResourceCaseUseIntPort {
             return null;
         }
         
-        return resource.getRecurso();
+        return resource.getResource();
     }
 }

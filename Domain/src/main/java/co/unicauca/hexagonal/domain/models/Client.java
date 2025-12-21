@@ -5,154 +5,165 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class Client {
+    
     /**
      * identificador incremental del cliente
      */
-    private int idCliente;
+    private int idClient;
+    
     /**
      * nombre del cliente
      */
-    private String nombre;
+    private String name;
+    
     /**
      * hace referencia a la direccion
      */
-    private int carrera;
+    private int race;
+    
     /**
      * hace referenca a la direccion
      */
-    private int calle;
+    private int street;
+    
     /**
      * para la aplicacion puede ser un comprador o cliente comun, un administrador o due�o de restaurante
      */
-    private TypeClientEnum tipo;
+    private TypeClientEnum typeClient;
+    
     /**
      * el pasword del usuario
      */
-    private String contrasenia;
+    private String password;
+    
     /**
      * una imagen que representa al cliente
      */
-    private byte [] imagen;
+    private byte [] image;
+    
     /**
      * un id de restaurante si es que esta asociado a uno.
      */
-    private int idrestaurante;
+    private int idRestaurant;
+    
     /**
      * constructor por defecto
      */
     public Client() {};
+    
     /**
     * constructor parametrizado
-    * @param idCliente identificador
-    * @param nombre nombre del usuario
-    * @param carrera direccion
-    * @param calle direccion
-    * @param tipo administrador o comprador
-    * @param contrasenia una contrase�a para su cuenta
-    * @param imagen imagen o foto que lo representa
+    * @param idClient identificador
+    * @param name nombre del usuario
+    * @param race direccion
+    * @param street direccion
+    * @param typeClient administrador o comprador
+    * @param password una contrase�a para su cuenta
+    * @param image imagen o foto que lo representa
     */
-    public Client(int idCliente, String nombre, int carrera, int calle, TypeClientEnum tipo, String contrasenia, byte[] imagen) {
-        this.idCliente = idCliente;
-        this.nombre = nombre;
-        this.carrera = carrera;
-        this.calle = calle;
-        this.tipo = tipo;
-        this.contrasenia = contrasenia;
-        this.imagen = imagen;
+    public Client(int idClient, String name, int race, int street, TypeClientEnum typeClient, String password, byte[] image) {
+        this.idClient = idClient;
+        this.name = name;
+        this.race = race;
+        this.street = street;
+        this.typeClient = typeClient;
+        this.password = password;
+        this.image = image;
     }
+    
     /**
      * Constructor Parametrizado
-     * @param nombre
-     * @param carrera
-     * @param calle
-     * @param tipo
-     * @param contrasenia
-     * @param imagen 
+     * @param name
+     * @param race
+     * @param street
+     * @param typeClient
+     * @param password
+     * @param image 
      */
-    public Client(String nombre, int carrera, int calle, TypeClientEnum tipo, String contrasenia, byte[] imagen) {
-
-        this.nombre = nombre;
-        this.carrera = carrera;
-        this.calle = calle;
-        this.tipo = tipo;
-        this.contrasenia = contrasenia;
-        this.imagen = imagen;
+    public Client(String name, int race, int street, TypeClientEnum typeClient, String password, byte[] image) {
+        this.name = name;
+        this.race = race;
+        this.street = street;
+        this.typeClient = typeClient;
+        this.password = password;
+        this.image = image;
     }
+    
     /**
      * constructor parametrizado
-     * @param nombre nombre se usuario
-     * @param contrasenia contrase�a
+     * @param name nombre se usuario
+     * @param password contrase�a
      */
-    public Client(String nombre, String contrasenia) {
-       this.nombre = nombre;
-       this.contrasenia = contrasenia;
+    public Client(String name, String password) {
+       this.name = name;
+       this.password = password;
     }
 
     /**
      * Getter y setter
      * @return 
      */
-    public int getCarrera() {
-        return carrera;
+    public int getRace() {
+        return race;
     }
 
-    public void setCarrera(int carrera) {
-        this.carrera = carrera;
+    public void setRace(int race) {
+        this.race = race;
     }
 
-    public int getCalle() {
-        return calle;
+    public int getStreet() {
+        return street;
     }
 
-    public void setCalle(int calle) {
-        this.calle = calle;
+    public void setStreet(int street) {
+        this.street = street;
     }
 
-    public TypeClientEnum getTipo() {
-        return tipo;
+    public TypeClientEnum getTypeClient() {
+        return typeClient;
     }
 
-    public void setTipo(TypeClientEnum tipo) {
-        this.tipo = tipo;
+    public void setTypeClient(TypeClientEnum typeClient) {
+        this.typeClient = typeClient;
     }
 
-    public String getContrasenia() {
-        return contrasenia;
+    public String getPassword() {
+        return password;
     }
 
-    public void setContrasenia(String contrasenia) {
-        this.contrasenia = contrasenia;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
-    public int getIdCliente() {
-        return idCliente;
+    public int getIdClient() {
+        return idClient;
     }
 
-    public void setIdCliente(int idCliente) {
-        this.idCliente = idCliente;
+    public void setIdClient(int idClient) {
+        this.idClient = idClient;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public byte[] getImagen() {
-        return imagen;
+    public byte[] getImage() {
+        return image;
     }
 
-    public void setImagen(byte[] imagen) {
-        this.imagen = imagen;
+    public void setImage(byte[] image) {
+        this.image = image;
     }
 
-    public int getIdrestaurante() {
-        return idrestaurante;
+    public int getIdRestaurant() {
+        return idRestaurant;
     }
 
-    public void setIdrestaurante(int idrestaurante) {
-        this.idrestaurante = idrestaurante;
+    public void setIdRestaurant(int idRestaurant) {
+        this.idRestaurant = idRestaurant;
     } 
 }

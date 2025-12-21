@@ -46,7 +46,7 @@ public class UpdatePortionDay extends JFrame {
         this.setInitialValuePhotoPortionDay();
         this.txtId.setEnabled(false);
         this.btnActualizar.setEnabled(false);
-        this.btnQuitar.setEnabled(this.portionDayCurrent.getImagen() != null);
+        this.btnQuitar.setEnabled(this.portionDayCurrent.getImage() != null);
         this.txtRuta.setEnabled(false);
     }
 
@@ -319,20 +319,20 @@ public class UpdatePortionDay extends JFrame {
     private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
         var portionDayUpdate = new PortionDay();
 
-        portionDayUpdate.setNombre(this.txtNombre.getText());
-        portionDayUpdate.setPrecio(parseInt(this.txtPrecio.getText()));
-        portionDayUpdate.setMenuId(this.cbxDia.getSelectedIndex());
-        portionDayUpdate.setTipo(CategoryPortionEnum.valueOf(this.cbxTipo.getSelectedItem().toString()));
-        portionDayUpdate.setRestId(this.portionDayCurrent.getRestId());
+        portionDayUpdate.setName(this.txtNombre.getText());
+        portionDayUpdate.setPrice(parseInt(this.txtPrecio.getText()));
+        portionDayUpdate.setIdMenuDay(this.cbxDia.getSelectedIndex());
+        portionDayUpdate.setCategoryPortion(CategoryPortionEnum.valueOf(this.cbxTipo.getSelectedItem().toString()));
+        portionDayUpdate.setIdRestaurant(this.portionDayCurrent.getIdRestaurant());
 
         if (!this.pathPhotoPortionDayUpdate.isEmpty() && !this.pathPhotoPortionDayUpdate.isBlank()) {
             var imageToByte = convertPhotoToByte(this.pathPhotoPortionDayUpdate);
-            portionDayUpdate.setImagen(imageToByte);
+            portionDayUpdate.setImage(imageToByte);
         } else {
-            portionDayUpdate.setImagen(this.portionDayCurrent.getImagen());
+            portionDayUpdate.setImage(this.portionDayCurrent.getImage());
         }
 
-        var portionDayUpdated = this.portionService.updatePortionDay(portionDayUpdate, this.portionDayCurrent.getRacId());
+        var portionDayUpdated = this.portionService.updatePortionDay(portionDayUpdate, this.portionDayCurrent.getIdPortionDay());
         if (portionDayUpdated != null) {
             this.manageResultIntPort.showMessageSuccesAction("Racion actualizado con exito!");
             this.dispose();
@@ -373,7 +373,7 @@ public class UpdatePortionDay extends JFrame {
     }//GEN-LAST:event_txtRutaKeyReleased
 
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
-        this.portionDayCurrent.setImagen(null);
+        this.portionDayCurrent.setImage(null);
         this.txtRuta.setText("sin imagen");
         this.enabledButtonUpdate();
     }//GEN-LAST:event_btnQuitarActionPerformed
@@ -390,10 +390,10 @@ public class UpdatePortionDay extends JFrame {
                     || this.cbxTipo.getSelectedIndex() == 0
                     || this.cbxDia.getSelectedIndex() == 0
                 ) 
-                || (this.txtNombre.getText().equals(this.portionDayCurrent.getNombre())
-                    && this.txtPrecio.getText().equals(this.portionDayCurrent.getPrecio())
-                    && this.cbxTipo.getSelectedItem().toString().equals(this.portionDayCurrent.getTipo().toString())
-                    && this.cbxDia.getSelectedItem().toString().equals(this.portionDayCurrent.getTipo().toString())
+                || (this.txtNombre.getText().equals(this.portionDayCurrent.getName())
+                    && this.txtPrecio.getText().equals(this.portionDayCurrent.getPrice())
+                    && this.cbxTipo.getSelectedItem().toString().equals(this.portionDayCurrent.getCategoryPortion().toString())
+                    && this.cbxDia.getSelectedItem().toString().equals(this.portionDayCurrent.getCategoryPortion().toString())
                     && this.txtRuta.getText().isBlank()
                 )
             )
@@ -401,20 +401,20 @@ public class UpdatePortionDay extends JFrame {
     }
     
     private void fillFieldsData() {
-        this.txtId.setText(this.portionDayCurrent.getRacId() + "");
-        this.txtNombre.setText(this.portionDayCurrent.getNombre());
-        this.txtPrecio.setText(this.portionDayCurrent.getPrecio() + "");
-        this.cbxDia.setSelectedIndex(this.portionDayCurrent.getMenuId());
-        this.cbxTipo.setSelectedItem(this.portionDayCurrent.getTipo().name());
+        this.txtId.setText(this.portionDayCurrent.getIdPortionDay() + "");
+        this.txtNombre.setText(this.portionDayCurrent.getName());
+        this.txtPrecio.setText(this.portionDayCurrent.getPrice() + "");
+        this.cbxDia.setSelectedIndex(this.portionDayCurrent.getIdMenuDay());
+        this.cbxTipo.setSelectedItem(this.portionDayCurrent.getCategoryPortion().name());
         this.lblImagen.setIcon(createIcon(
-                this.portionDayCurrent.getImagen() != null 
-                    ? this.portionDayCurrent.getImagen()
+                this.portionDayCurrent.getImage() != null 
+                    ? this.portionDayCurrent.getImage()
                     : this.resourceService.getResource("FOTONULA"), 
                 this.lblImagen.getWidth(), 
                 this.lblImagen.getHeight())
         );
-        this.txtRuta.setText(this.portionDayCurrent.getImagen() != null 
-                ? this.portionDayCurrent.getNombre()
+        this.txtRuta.setText(this.portionDayCurrent.getImage() != null 
+                ? this.portionDayCurrent.getName()
                 : "FOTONULA");
     }
     

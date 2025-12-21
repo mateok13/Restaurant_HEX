@@ -90,7 +90,7 @@ public class DashBoardAdministrator extends JFrame {
         this.showDataUser();
         this.daySelected = this.cbxDia.getSelectedItem().toString();
         this.restaurantSelected = this.cbxRestaurante.getSelectedItem().toString();
-        this.menuDishSpecialCurrent = this.dishSpecialService.getMenuSpecialByRestaurant(this.restaurantCurrent.getId());
+        this.menuDishSpecialCurrent = this.dishSpecialService.getMenuSpecialByRestaurant(this.restaurantCurrent.getIdRestaurant());
     }
     
     /**
@@ -490,8 +490,8 @@ public class DashBoardAdministrator extends JFrame {
         
         var portionDayCurrent = this.listPortions.get(row).getPortions().getFirst();
         
-        this.lblImagenRacion.setIcon(createIcon(portionDayCurrent.getImagen() != null 
-                ? portionDayCurrent.getImagen()
+        this.lblImagenRacion.setIcon(createIcon(portionDayCurrent.getImage() != null 
+                ? portionDayCurrent.getImage()
                 : this.resourceService.getResource("FOTONULA"), 
                 this.lblImagenRacion.getWidth(), 
                 this.lblImagenRacion.getHeight())
@@ -514,13 +514,13 @@ public class DashBoardAdministrator extends JFrame {
           
         if (buttonCurrent.getName().equals("eliminar")) {
             var confirmDialog = this.manageResultIntPort.showMessageSuccesWithResponseAction("Eliminar Registro", "¿Esta seguro que quiere "
-                    + "eliminar la racion " + portionDayCurrent.getNombre() + "?");
+                    + "eliminar la racion " + portionDayCurrent.getName() + "?");
             if (confirmDialog == JOptionPane.NO_OPTION) {
                 this.manageResultIntPort.returnResultExceptionsSystem("El registro no existe");
                 return;
             }
             
-            this.portionService.deletePortionDay(portionDayCurrent.getRacId());
+            this.portionService.deletePortionDay(portionDayCurrent.getIdPortionDay());
             this.lblImagenRacion.setIcon(createIcon(
                     this.resourceService.getResource("FOTONULA"), 
                     this.lblImagenRacion.getWidth(), 
@@ -547,8 +547,8 @@ public class DashBoardAdministrator extends JFrame {
         var dishSpecialCurrent = this.listDishSpecials.get(row).getDishSpecials().getFirst();
         
         this.lblImagenEspecial.setIcon(createIcon(
-                dishSpecialCurrent.getImagen() != null 
-                        ? dishSpecialCurrent.getImagen()
+                dishSpecialCurrent.getImage() != null 
+                        ? dishSpecialCurrent.getImage()
                         : this.resourceService.getResource("FOTONULA"), 
                 this.lblImagenEspecial.getWidth(), 
                 this.lblImagenEspecial.getHeight())
@@ -571,13 +571,13 @@ public class DashBoardAdministrator extends JFrame {
         
         if (buttonCurrent.getName().equals("eliminar")) {
             var confirmDialog = this.manageResultIntPort.showMessageSuccesWithResponseAction("Eliminar Registro", "¿Esta seguro que quiere "
-                    + "eliminar el plato " + dishSpecialCurrent.getNombre() + "?");
+                    + "eliminar el plato " + dishSpecialCurrent.getName() + "?");
             if (confirmDialog == JOptionPane.NO_OPTION) {
                 this.manageResultIntPort.returnResultExceptionsSystem("El registro no existe");
                 return;
             }
             
-            this.dishSpecialService.deleteDishSpecial(dishSpecialCurrent.getId_pe());
+            this.dishSpecialService.deleteDishSpecial(dishSpecialCurrent.getIdDishSpecial());
             this.lblImagenEspecial.setIcon(createIcon(
                     this.resourceService.getResource("FOTONULA"), 
                     this.lblImagenEspecial.getWidth(), 
@@ -629,21 +629,21 @@ public class DashBoardAdministrator extends JFrame {
     
     private void serviceListarRaciones() throws Exception {
         if (this.daySelected.equals("ALL")) {
-            this.listPortions = this.menuService.getMenuAllDay(this.restaurantCurrent.getId());
+            this.listPortions = this.menuService.getMenuAllDay(this.restaurantCurrent.getIdRestaurant());
         } else {
             this.listPortions = this.menuService.getMenuByDay(
-                    this.restaurantCurrent.getId(), 
+                    this.restaurantCurrent.getIdRestaurant(), 
                     DayOfWeekEnum.valueOf(this.daySelected)
             );
         }
     }
 
     private void serviceListarEspeciales() throws Exception {
-        this.listDishSpecials = this.menuService.getMenuBySpecial(this.restaurantCurrent.getId());
+        this.listDishSpecials = this.menuService.getMenuBySpecial(this.restaurantCurrent.getIdRestaurant());
     }
     
     private void serviceListOrders() {
-        this.listOrders = this.orderService.getOrderByRestaurante(this.restaurantCurrent.getId());
+        this.listOrders = this.orderService.getOrderByRestaurante(this.restaurantCurrent.getIdRestaurant());
     }
 
     public void crearTablaRaciones() throws Exception {
@@ -673,21 +673,21 @@ public class DashBoardAdministrator extends JFrame {
     private void createIndexRestaurants() {
         this.cbxRestaurante.removeAllItems();
         for (Restaurant restaurant : this.listRestaurants) {
-            this.cbxRestaurante.addItem(restaurant.getNombre());
+            this.cbxRestaurante.addItem(restaurant.getName());
         }
     }
     
     private void setRestaurantCurrent() {
         this.restaurantCurrent = this.listRestaurants
                 .stream()
-                .filter(restaurant -> restaurant.getNombre().equals(this.restaurantSelected))
+                .filter(restaurant -> restaurant.getName().equals(this.restaurantSelected))
                 .findFirst()
                 .get();
 
         if (this.restaurantCurrent != null) {
-            this.lblTituloRestaurante.setText(this.restaurantCurrent.getNombre());
-            var image = this.restaurantCurrent.getImagen() != null
-                    ? this.restaurantCurrent.getImagen()
+            this.lblTituloRestaurante.setText(this.restaurantCurrent.getName());
+            var image = this.restaurantCurrent.getImage() != null
+                    ? this.restaurantCurrent.getImage()
                     : this.resourceService.getResource("FOTONULA");
 
             this.lblImagenInicio.setIcon(createIcon(
@@ -715,11 +715,11 @@ public class DashBoardAdministrator extends JFrame {
     
     private void showDataUser(){
         this.lblNombreUsuario.setText("NOMBRE: " + this.getNameUserDecrypt());
-        this.lblDireccionUsuario.setText("DIRECCION: carrera " + this.clientCurrent.getCarrera() + " calle " + this.clientCurrent.getCalle());
-        this.lblTipoUsuario1.setText("TIPO: " + this.clientCurrent.getTipo().toString().toLowerCase() + " de restaurante");
+        this.lblDireccionUsuario.setText("DIRECCION: carrera " + this.clientCurrent.getRace() + " calle " + this.clientCurrent.getStreet());
+        this.lblTipoUsuario1.setText("TIPO: " + this.clientCurrent.getTypeClient().toString().toLowerCase() + " de restaurante");
 
-        var image = this.clientCurrent.getImagen() != null
-                ? this.clientCurrent.getImagen()
+        var image = this.clientCurrent.getImage() != null
+                ? this.clientCurrent.getImage()
                 : this.resourceService.getResource("FOTOPERFIL");
 
         var icon = createIcon(
@@ -731,7 +731,7 @@ public class DashBoardAdministrator extends JFrame {
     }
     
     private void getListRestaurantByClient() {
-        this.listRestaurants = this.restaurantService.getRestaurantsByClient(this.clientCurrent.getIdCliente());
+        this.listRestaurants = this.restaurantService.getRestaurantsByClient(this.clientCurrent.getIdClient());
     }
     
     private WindowListener getWindowCloseEventByType(String type) {
@@ -762,7 +762,7 @@ public class DashBoardAdministrator extends JFrame {
     
     private String getNameUserDecrypt() {
         try {
-            return decrypt(this.clientCurrent.getNombre());
+            return decrypt(this.clientCurrent.getName());
         } catch (UnsupportedEncodingException ex) {
             this.manageResultIntPort.mapperResultExceptionInLogger(this.getName(), ex);
         }

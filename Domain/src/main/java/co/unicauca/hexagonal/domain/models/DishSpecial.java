@@ -5,104 +5,115 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class DishSpecial {
+    
     /**
      * identificador del menu al que esta asociado
      */
-    private int menuEsp;
+    private int idMenuDishSpecial;
+    
     /**
      * identificador del plato especial
      */
-    private int id_pe;
+    private int idDishSpecial;
+    
     /**
      * nombre del plato
      */
-    private String nombre;
+    private String name;
+    
     /**
      * breve descripcion del plato
      */
-    private String descripcion;
+    private String description;
+    
     /**
      * costo del plato
      */
-    private int precio;
+    private int price;
+    
     /**
      * array de bytes que representan la imagen de plato
      */
-    private byte [] imagen;
+    private byte [] image;
     
+    /**
+     * Identificador del restaurant asociado al plato
+     */
     private int restaurantId;
+    
     /**
      * constructor por defecto
      */
     public DishSpecial() {};
+    
     /**
      * contructor parametrizado para la creacion de un plato especial
-     * @param descripcion descripcion que tendrta el plato
-     * @param id_pe
-     * @param nombre nombre del plato
-     * @param precio precio para la venta
-     * @param menuEsp
-     * @param imagen
+     * @param description descripcion que tendrta el plato
+     * @param idDishSpecial
+     * @param name nombre del plato
+     * @param price precio para la venta
+     * @param idMenuDishSpecial
+     * @param image
      */
-    public DishSpecial(int id_pe, int menuEsp, String nombre, String descripcion, int precio, byte [] imagen) {
-        this.id_pe = id_pe;
-        this.menuEsp = menuEsp;
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.precio = precio;
-        this.imagen = imagen;
+    public DishSpecial(int idDishSpecial, int idMenuDishSpecial, String name, String description, int price, byte[] image) {
+        this.idDishSpecial = idDishSpecial;
+        this.idMenuDishSpecial = idMenuDishSpecial;
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.image = image;
     }
 
     /**
      * Getter y setter
      * @return 
      */
-    public int getMenuEsp() {
-        return menuEsp;
+    public int getIdMenuDishSpecial() {
+        return idMenuDishSpecial;
     }
 
-    public void setMenuEsp(int menuEsp) {
-        this.menuEsp = menuEsp;
+    public void setIdMenuDishSpecial(int idMenuDishSpecial) {
+        this.idMenuDishSpecial = idMenuDishSpecial;
     }
 
-    public int getId_pe() {
-        return id_pe;
+    public int getIdDishSpecial() {
+        return idDishSpecial;
     }
 
-    public void setId_pe(int id_pe) {
-        this.id_pe = id_pe;
+    public void setIdDishSpecial(int idDishSpecial) {
+        this.idDishSpecial = idDishSpecial;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    public int getPrecio() {
-        return precio;
+    public int getPrice() {
+        return price;
     }
 
-    public void setPrecio(int precio) {
-        this.precio = precio;
+    public void setPrice(int price) {
+        this.price = price;
     }
 
-    public byte[] getImagen() {
-        return imagen;
+    public byte[] getImage() {
+        return image;
     }
 
-    public void setImagen(byte[] imagen) {
-        this.imagen = imagen;
+    public void setImage(byte[] image) {
+        this.image = image;
     }
     
     public int getRestaurantId() {

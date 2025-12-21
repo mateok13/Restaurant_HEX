@@ -39,11 +39,11 @@ public class PortionServiceServer implements IProcessService {
         PortionDay responseDto = null;
         
         if (requestDto.getAction().equals("POST")) {
-            responseDto = this.portionCaseUseIntPort.savePortionDay(requestDto.getPayload(), requestDto.getPayload().getRestId());
+            responseDto = this.portionCaseUseIntPort.savePortionDay(requestDto.getPayload(), requestDto.getPayload().getIdRestaurant());
         } else if (requestDto.getAction().equals("PUT")) {
-            responseDto = this.portionCaseUseIntPort.updatePortionDay(requestDto.getPayload(), requestDto.getPayload().getRacId());
+            responseDto = this.portionCaseUseIntPort.updatePortionDay(requestDto.getPayload(), requestDto.getPayload().getIdPortionDay());
         } else if (requestDto.getAction().equals("DELETE")) {
-            responseDto = this.portionCaseUseIntPort.deletePortionDay(requestDto.getPayload().getRacId())
+            responseDto = this.portionCaseUseIntPort.deletePortionDay(requestDto.getPayload().getIdPortionDay())
                     ? new PortionDay()
                     : null;
         }

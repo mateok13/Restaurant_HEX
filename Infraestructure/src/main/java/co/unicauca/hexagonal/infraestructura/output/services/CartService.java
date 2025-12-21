@@ -18,8 +18,8 @@ public class CartService extends ManageAccessSocket {
     public List<CartShop> getCartPortionDayByClientOrder(int idClient, int idOrder) {
         List<CartShop> listPortions = null;
         var orderRequest = new Order();
-        orderRequest.setCliente(idClient);
-        orderRequest.setIdPedido(idOrder);
+        orderRequest.setIdClient(idClient);
+        orderRequest.setIdOrder(idOrder);
         orderRequest.setTypeOrder("PortionDay");
         
         var protocolRequest = new Protocol<Order>();
@@ -39,8 +39,8 @@ public class CartService extends ManageAccessSocket {
     public List<CartShop> getCartDishSpecialByClientOrder(int idClient, int idOrder) {
         List<CartShop> listDishSpecials = null;
         var orderRequest = new Order();
-        orderRequest.setCliente(idClient);
-        orderRequest.setIdPedido(idOrder);
+        orderRequest.setIdClient(idClient);
+        orderRequest.setIdOrder(idOrder);
         orderRequest.setTypeOrder("DishSpecial");
         
         var protocolRequest = new Protocol<Order>();

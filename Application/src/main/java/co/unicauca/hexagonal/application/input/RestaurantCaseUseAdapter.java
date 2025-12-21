@@ -61,7 +61,7 @@ public class RestaurantCaseUseAdapter implements RestaurantCaseUseIntPort {
         
         List<Restaurant> listRestaurantByClient = listRestaurants
                 .stream()
-                .filter(restaurant -> restaurant.getIdCliente() == idClient)
+                .filter(restaurant -> restaurant.getIdClient() == idClient)
                 .toList();
         
         if (listRestaurantByClient.isEmpty()) {
@@ -81,7 +81,7 @@ public class RestaurantCaseUseAdapter implements RestaurantCaseUseIntPort {
         
         List<Restaurant> listRestaurantByCode = listRestaurants
                 .stream()
-                .filter(restaurant -> restaurant.getCodigo().equals(typeCode))
+                .filter(restaurant -> restaurant.getCode().equals(typeCode))
                 .toList();
         
         if (listRestaurantByCode == null || listRestaurantByCode.isEmpty()) {

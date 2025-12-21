@@ -36,8 +36,8 @@ public class OrderService extends ManageAccessSocket {
     public Order updateOrder(Order order, int idOrder, StatusOrderEnum statusOrder) {
         Order orderUpdateStatus = null;
         
-        order.setIdPedido(idOrder);
-        order.setEstado(statusOrder);
+        order.setIdOrder(idOrder);
+        order.setStatusOrder(statusOrder);
         
         var protocolRequest = new Protocol<Order>();
         protocolRequest.setAction("POST");
@@ -56,7 +56,7 @@ public class OrderService extends ManageAccessSocket {
         boolean isDeleteOrder = false;
         
         var orderRequest = new Order();
-        orderRequest.setIdPedido(idOrder);
+        orderRequest.setIdOrder(idOrder);
         var protocolRequest = new Protocol<Order>();
         protocolRequest.setAction("DELETE");
         protocolRequest.setResource("order");
@@ -76,7 +76,7 @@ public class OrderService extends ManageAccessSocket {
         List<Order> listOrderRestaurants = null;
         
         var orderRequest = new Order();
-        orderRequest.setResId(idRestaurant);
+        orderRequest.setIdRestaurant(idRestaurant);
         
         var protocolRequest = new Protocol<Order>();
         protocolRequest.setAction("GET");
@@ -95,8 +95,8 @@ public class OrderService extends ManageAccessSocket {
         List<Order> listOrderClientHistory = null;
         
         var orderRequest = new Order();
-        orderRequest.setCliente(idClient);
-        orderRequest.setEstado(status);
+        orderRequest.setIdClient(idClient);
+        orderRequest.setStatusOrder(status);
         
         var protocolRequest = new Protocol<Order>();
         protocolRequest.setAction("GET");
@@ -115,8 +115,8 @@ public class OrderService extends ManageAccessSocket {
         int priceDomicilie = 0;
         
         var orderRequest = new Order();
-        orderRequest.setCliente(idClient);
-        orderRequest.setIdPedido(idOrder);
+        orderRequest.setIdClient(idClient);
+        orderRequest.setIdOrder(idOrder);
         orderRequest.setTypeOrder("sumAllOrder");
         
         var protocolRequest = new Protocol<Order>();
@@ -136,8 +136,8 @@ public class OrderService extends ManageAccessSocket {
         int priceDomicilie = 0;
         
         var orderRequest = new Order();
-        orderRequest.setCliente(idClient);
-        orderRequest.setIdPedido(idOrder);
+        orderRequest.setIdClient(idClient);
+        orderRequest.setIdOrder(idOrder);
         orderRequest.setTypeOrder("priceDomicilieOrder");
         
         var protocolRequest = new Protocol<Order>();
@@ -157,8 +157,8 @@ public class OrderService extends ManageAccessSocket {
         int priceTaxRestaurant = 0;
         
         var orderRequest = new Order();
-        orderRequest.setCliente(idClient);
-        orderRequest.setIdPedido(idOrder);
+        orderRequest.setIdClient(idClient);
+        orderRequest.setIdOrder(idOrder);
         orderRequest.setTypeOrder("restaurantTaxOrder");
         
         var protocolRequest = new Protocol<Order>();
@@ -191,7 +191,7 @@ public class OrderService extends ManageAccessSocket {
 
     public PortionOrder updatePortionOrder(PortionOrder portionOrder, int idPortionOrder) {
         PortionOrder portionOrderResponse = null;
-        portionOrder.setRacpId(idPortionOrder);
+        portionOrder.setIdPortionDayOrder(idPortionOrder);
         var protocolRequest = new Protocol<PortionOrder>();
         protocolRequest.setAction("PUT");
         protocolRequest.setResource("portionOrder");
@@ -209,7 +209,7 @@ public class OrderService extends ManageAccessSocket {
         PortionOrder portionOrderResponse = null;
         
         var portionOrderRequest = new PortionOrder();
-        portionOrderRequest.setRacpId(idPortionOrder);
+        portionOrderRequest.setIdPortionDayOrder(idPortionOrder);
         
         var protocolRequest = new Protocol<PortionOrder>();
         protocolRequest.setAction("DELETE");
@@ -241,7 +241,7 @@ public class OrderService extends ManageAccessSocket {
 
     public DishSpecialOrder updateDishSpecialOrder(DishSpecialOrder dishSpecialOrder, int idDishSpecialOrder) {
         DishSpecialOrder dishSpecialOrderResponse = null;
-        dishSpecialOrder.setPlaepId(idDishSpecialOrder);
+        dishSpecialOrder.setIdDishSpecialOrder(idDishSpecialOrder);
         var protocolRequest = new Protocol<DishSpecialOrder>();
         protocolRequest.setAction("PUT");
         protocolRequest.setResource("dishSpecialOrder");
@@ -259,7 +259,7 @@ public class OrderService extends ManageAccessSocket {
         DishSpecialOrder dishSpecialOrderResponse = null;
         
         var dishSpecialOrderRequest = new DishSpecialOrder();
-        dishSpecialOrderRequest.setPlaepId(idDishSpecialOrder);
+        dishSpecialOrderRequest.setIdDishSpecialOrder(idDishSpecialOrder);
         
         var protocolRequest = new Protocol<DishSpecialOrder>();
         protocolRequest.setAction("DELETE");

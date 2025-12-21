@@ -26,12 +26,12 @@ public class ClientRepository implements IClientRepository {
             String sql= "INSERT INTO cliente (cli_nombre, cli_carrera, cli_calle, cli_tipo, cli_contrasenia, cli_foto) "
                     + "VALUES (?, ?, ?, ?, ?, ?)";
             PreparedStatement pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, client.getNombre());
-            pstmt.setInt(2, client.getCarrera());
-            pstmt.setInt(3, client.getCalle());
-            pstmt.setString(4, client.getTipo().toString());
-            pstmt.setString(5, client.getContrasenia());
-            pstmt.setBytes(6, client.getImagen());
+            pstmt.setString(1, client.getName());
+            pstmt.setInt(2, client.getRace());
+            pstmt.setInt(3, client.getStreet());
+            pstmt.setString(4, client.getTypeClient().toString());
+            pstmt.setString(5, client.getPassword());
+            pstmt.setBytes(6, client.getImage());
             var result = pstmt.executeUpdate();
             System.out.println("registerClient: " + result);
             pstmt.close();
@@ -54,12 +54,12 @@ public class ClientRepository implements IClientRepository {
             ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
                 Client client = new Client();
-                client.setIdCliente(rs.getInt(1));
-                client.setNombre(rs.getString(2));
-                client.setCarrera(rs.getInt(3));
-                client.setCalle(rs.getInt(4));
-                client.setImagen(rs.getBytes(5));
-                client.setTipo(TypeClientEnum.valueOf(rs.getString(6)));
+                client.setIdClient(rs.getInt(1));
+                client.setName(rs.getString(2));
+                client.setRace(rs.getInt(3));
+                client.setStreet(rs.getInt(4));
+                client.setImage(rs.getBytes(5));
+                client.setTypeClient(TypeClientEnum.valueOf(rs.getString(6)));
                 listClients.add(client);
             }
             System.out.println("getClientById: " + convertDtoToJson(listClients));
@@ -82,9 +82,9 @@ public class ClientRepository implements IClientRepository {
             ResultSet rs = pstmt.executeQuery();
             while (rs.next()) {
                 Client client = new Client();
-                client.setIdCliente(rs.getInt(1));
-                client.setNombre(rs.getString(2));
-                client.setContrasenia(rs.getString(3));
+                client.setIdClient(rs.getInt(1));
+                client.setName(rs.getString(2));
+                client.setPassword(rs.getString(3));
                 listClients.add(client);
             }
             System.out.println("getAllClients: " + convertDtoToJson(listClients));

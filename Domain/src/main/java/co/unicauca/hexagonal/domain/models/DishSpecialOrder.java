@@ -5,85 +5,91 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class DishSpecialOrder {
+    
     /**
      * identificador del palto especial
      */
-    private int plaepId;
+    private int idDishSpecialOrder;
+    
     /**
      * identificador del pedido
      */
-    private int pedId;
+    private int idOrder;
+    
     /**
      * identificador del plato pedido
      */
-    private int plaeId;
+    private int idDishSpecial;
+    
     /**
      * cantidad
      */
-    private int cantidad;
+    private int quantity;
     
     /**
      * Constructor por Defecto
      */
     public DishSpecialOrder() {}
+    
     /**
      * Constructor Parametrizado
-     * @param plaepId
-     * @param pedId
-     * @param plaeId
-     * @param cantidad
+     * @param idDishSpecialOrder
+     * @param idOrder
+     * @param idDishSpecial
+     * @param quantity
      */
-    public DishSpecialOrder(int plaepId, int pedId, int plaeId, int cantidad) {
-        this.plaepId = plaepId;
-        this.pedId = pedId;
-        this.plaeId = plaeId;
-        this.cantidad = cantidad;
+    public DishSpecialOrder(int idDishSpecialOrder, int idOrder, int idDishSpecial, int quantity) {
+        this.idDishSpecialOrder = idDishSpecialOrder;
+        this.idOrder = idOrder;
+        this.idDishSpecial = idDishSpecial;
+        this.quantity = quantity;
     }
+    
     /**
      * COnstructor Parametrizado
-     * @param pedId
-     * @param plaeId
-     * @param cantidad 
+     * @param idOrder
+     * @param idDishSpecial
+     * @param quantity 
      */
-    public DishSpecialOrder(int pedId, int plaeId, int cantidad) {
-        this.pedId = pedId;
-        this.plaeId = plaeId;
-        this.cantidad = cantidad;
+    public DishSpecialOrder(int idOrder, int idDishSpecial, int quantity) {
+        this.idOrder = idOrder;
+        this.idDishSpecial = idDishSpecial;
+        this.quantity = quantity;
     }
     
     /**
      * Getter y setter
      * @return 
      */    
-    public int getPlaepId() {
-        return plaepId;
+    public int getIdDishSpecialOrder() {
+        return idDishSpecialOrder;
     }
 
-    public void setPlaepId(int plaepId) {
-        this.plaepId = plaepId;
+    public void setIdDishSpecialOrder(int idDishSpecialOrder) {
+        this.idDishSpecialOrder = idDishSpecialOrder;
     }
 
-    public int getPedId() {
-        return pedId;
+    public int getIdOrder() {
+        return idOrder;
     }
 
-    public void setPedId(int pedId) {
-        this.pedId = pedId;
+    public void setIdOrder(int idOrder) {
+        this.idOrder = idOrder;
     }
 
-    public int getPlaeId() {
-        return plaeId;
+    public int getIdDishSpecial() {
+        return idDishSpecial;
     }
 
-    public void setPlaeId(int plaeId) {
-        this.plaeId = plaeId;
+    public void setIdDishSpecial(int idDishSpecial) {
+        this.idDishSpecial = idDishSpecial;
     }
 
-    public int getCantidad() {
-        return cantidad;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 }

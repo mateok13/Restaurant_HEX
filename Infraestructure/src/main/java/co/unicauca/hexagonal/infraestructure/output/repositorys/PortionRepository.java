@@ -22,11 +22,11 @@ public class PortionRepository implements IPortionRepository {
             String sql = "INSERT INTO raciondia (mend_id, rac_tipo, rac_precio, rac_nombre, rac_foto, res_id) "
                     + "VALUES (?, ?, ?, ?, ?, ?)";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, portionDay.getMenuId());
-            pstmt.setString(2, portionDay.getTipo().toString());
-            pstmt.setInt(3, portionDay.getPrecio());
-            pstmt.setString(4, portionDay.getNombre());
-            pstmt.setBytes(5, portionDay.getImagen());
+            pstmt.setInt(1, portionDay.getIdMenuDay());
+            pstmt.setString(2, portionDay.getCategoryPortion().toString());
+            pstmt.setInt(3, portionDay.getPrice());
+            pstmt.setString(4, portionDay.getName());
+            pstmt.setBytes(5, portionDay.getImage());
             pstmt.setInt(6, idRestaurant);
             var result = pstmt.executeUpdate();
             System.out.println("savePortionDay: " + result);
@@ -48,12 +48,12 @@ public class PortionRepository implements IPortionRepository {
             String sql = "UPDATE raciondia SET mend_id = ?, rac_tipo = ?, rac_precio = ?, rac_nombre = ?, "
                     + "rac_foto = ?, res_id = ? WHERE rac_id = ?";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, portionDay.getMenuId());
-            pstmt.setString(2, portionDay.getTipo().toString());
-            pstmt.setInt(3, portionDay.getPrecio());
-            pstmt.setString(4, portionDay.getNombre());
-            pstmt.setBytes(5, portionDay.getImagen());
-            pstmt.setInt(6, portionDay.getRestId());
+            pstmt.setInt(1, portionDay.getIdMenuDay());
+            pstmt.setString(2, portionDay.getCategoryPortion().toString());
+            pstmt.setInt(3, portionDay.getPrice());
+            pstmt.setString(4, portionDay.getName());
+            pstmt.setBytes(5, portionDay.getImage());
+            pstmt.setInt(6, portionDay.getIdRestaurant());
             pstmt.setInt(7, idPortionDay);
             var result = pstmt.executeUpdate();
             System.out.println("updatePortionDay: " + result);

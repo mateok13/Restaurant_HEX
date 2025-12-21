@@ -9,115 +9,116 @@ public class PortionDay {
     /**
      * identificador de la raiz
      */
-    private int racId;
+    private int idPortionDay;
     
     /**
      * tipo de racion, entrada, principio etc
      */
-    private CategoryPortionEnum tipo;
+    private CategoryPortionEnum CategoryPortion;
     
     /**
      * costo de la racion
      */
-    private int precio;
+    private int price;
     
     /**
      * nombre de la racion
      */
-    private String nombre;
+    private String name;
 
     /**
      * imagen de la racion en bytes
      */
-    private byte [] imagen;
+    private byte [] image;
     
     /**
      * identificador del emnu al que esta asociada
      */
-    private int menuId;
+    private int idMenuDay;
     
-    private int resId;
+    private int idRestaurant;
 
     /**
      * constructor por defecto
      */
     public PortionDay() { };
+    
     /**
      * constructor parametrizado
-     * @param racId identificador de la racion
-     * @param tipo tipo de racion
-     * @param precio costo de la porcion
-     * @param nombre nombre de la racion
-     * @param imagen imagen que representa la racion
-     * @param menuId identificador del menu al que esta asociada
+     * @param idPortionDay identificador de la racion
+     * @param CategoryPortion tipo de racion
+     * @param price costo de la porcion
+     * @param name nombre de la racion
+     * @param image imagen que representa la racion
+     * @param idMenuDay identificador del menu al que esta asociada
      */
-    public PortionDay(int racId, CategoryPortionEnum tipo, int precio, String nombre, byte [] imagen, int menuId, int resId) {
-        this.racId = racId;
-        this.tipo = tipo;
-        this.precio = precio;
-        this.nombre = nombre;
-        this.imagen = imagen;
-        this.menuId = menuId;
-        this.resId = resId;
+    public PortionDay(int idPortionDay, CategoryPortionEnum CategoryPortion, int price, String name, byte [] image, int idMenuDay, int idRestaurant) {
+        this.idPortionDay = idPortionDay;
+        this.CategoryPortion = CategoryPortion;
+        this.price = price;
+        this.name = name;
+        this.image = image;
+        this.idMenuDay = idMenuDay;
+        this.idRestaurant = idRestaurant;
     }
     
     /**
      * Getter y setter
      * @return 
      */
-    public int getRacId() {
-        return racId;
+    public int getIdPortionDay() {
+        return idPortionDay;
     }
 
-    public void setRacId(int racId) {
-        this.racId = racId;
+    public void setIdPortionDay(int idPortionDay) {
+        this.idPortionDay = idPortionDay;
     }
 
-    public CategoryPortionEnum getTipo() {
-        return tipo;
+    public CategoryPortionEnum getCategoryPortion() {
+        return CategoryPortion;
     }
 
-    public void setTipo(CategoryPortionEnum tipo) {
-        this.tipo = tipo;
+    public void setCategoryPortion(CategoryPortionEnum categoryPortion) {
+        this.CategoryPortion = categoryPortion;
     }
 
-    public int getPrecio() {
-        return precio;
+    public int getPrice() {
+        return price;
     }
 
-    public void setPrecio(int precio) {
-        this.precio = precio;
+    public void setPrice(int price) {
+        this.price = price;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public int getMenuId() {
-        return menuId;
+    public int getIdMenuDay() {
+        return idMenuDay;
     }
 
-    public void setMenuId(int menuId) {
-        this.menuId = menuId;
+    public void setIdMenuDay(int idMenuDay) {
+        this.idMenuDay = idMenuDay;
     }
 
-    public byte[] getImagen() {
-        return imagen;
+    public byte[] getImage() {
+        return image;
     }
 
-    public void setImagen(byte[] imagen) {
-        this.imagen = imagen;
+    public void setImage(byte[] image) {
+        this.image = image;
     }
     
-    public int getRestId() {
-        return this.resId;
+    public int getIdRestaurant() {
+        return this.idRestaurant;
     }
     
-    public void setRestId(int resId) {
-        this.resId = resId;
+    public void setIdRestaurant(int idRestaurant) {
+        this.idRestaurant = idRestaurant;
     } 
 }

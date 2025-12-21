@@ -50,11 +50,11 @@ public class TablaPedidos {
             informacion = new Object[pedidos.size()][tamaño];
             //se asignan las plabras clave para que en la clase GestionCeldas se use para asignar el icono correspondiente
             for (var x = 0; x < informacion.length; x++) {
-                informacion[x][ID] = pedidos.get(x).getIdPedido() + "";
-                informacion[x][CLIENTE] = pedidos.get(x).getCliente() + "";
-                informacion[x][RESTAURANTE] = pedidos.get(x).getResId() + "";
-                informacion[x][ESTADO] = pedidos.get(x).getEstado() + "";
-                informacion[x][FECHA] = pedidos.get(x).getFechaCreado();
+                informacion[x][ID] = pedidos.get(x).getIdOrder() + "";
+                informacion[x][CLIENTE] = pedidos.get(x).getIdClient() + "";
+                informacion[x][RESTAURANTE] = pedidos.get(x).getIdRestaurant() + "";
+                informacion[x][ESTADO] = pedidos.get(x).getStatusOrder() + "";
+                informacion[x][FECHA] = pedidos.get(x).getDateCreated();
             }
         } catch (Exception e) {
             System.out.println("Error al crear la tabla: "+e.getMessage());

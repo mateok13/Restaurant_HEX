@@ -42,9 +42,9 @@ public class DishSpecialOrderServiceServer implements IProcessService {
         if (requestDto.getAction().equals("POST")) {
             responseDto = this.orderCaseUseIntPort.saveDishSpecialOrder(requestDto.getPayload());
         } else if (requestDto.getAction().equals("PUT")) {
-            responseDto = this.orderCaseUseIntPort.updateDishSpecialOrder(requestDto.getPayload(), requestDto.getPayload().getPlaepId());
+            responseDto = this.orderCaseUseIntPort.updateDishSpecialOrder(requestDto.getPayload(), requestDto.getPayload().getIdDishSpecialOrder());
         } else if (requestDto.getAction().equals("DELETE")) {
-            responseDto = this.orderCaseUseIntPort.deleteDishSpecialOrder(requestDto.getPayload().getPlaepId()) 
+            responseDto = this.orderCaseUseIntPort.deleteDishSpecialOrder(requestDto.getPayload().getIdDishSpecialOrder()) 
                     ? new DishSpecialOrder()
                     : null;
         }

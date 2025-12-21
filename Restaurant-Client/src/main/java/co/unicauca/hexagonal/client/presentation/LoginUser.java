@@ -166,11 +166,11 @@ public class LoginUser extends JFrame {
 
             this.setVisible(false);
             JFrame mainFrame = null;
-            if (response.getTipo() == TypeClientEnum.ADMINISTRADOR) {
-                this.manageResultIntPort.showMessageSuccesAction("Bienvenido Administrador " + decrypt(response.getNombre()));
+            if (response.getTypeClient() == TypeClientEnum.ADMINISTRADOR) {
+                this.manageResultIntPort.showMessageSuccesAction("Bienvenido Administrador " + decrypt(response.getName()));
                 mainFrame = new DashBoardAdministrator(response);
-            } else if (response.getTipo() == TypeClientEnum.COMPRADOR) {
-                this.manageResultIntPort.showMessageSuccesAction("Bienvenido " + decrypt(response.getNombre()));
+            } else if (response.getTypeClient() == TypeClientEnum.COMPRADOR) {
+                this.manageResultIntPort.showMessageSuccesAction("Bienvenido " + decrypt(response.getName()));
                 mainFrame = new DashBoardClient(response);
             }
             mainFrame.addWindowListener(this.getWindowCloseEvent());

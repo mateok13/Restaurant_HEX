@@ -55,10 +55,10 @@ public class TablaEspecialesHaP {
             for (var x = 0; x < informacion.length; x++) {
                 var btnCarritoE = new JButton("CarritoE");
                 btnCarritoE.setName("CarritoE");
-                informacion[x][ID] = especiales.get(x).getId_pe() + "";
-                informacion[x][NOMBRE] = especiales.get(x).getNombre() + "";
-                informacion[x][DESCRIPCION] = especiales.get(x).getDescripcion() + "";
-                informacion[x][PRECIO] = especiales.get(x).getPrecio() + "";
+                informacion[x][ID] = especiales.get(x).getIdDishSpecial() + "";
+                informacion[x][NOMBRE] = especiales.get(x).getName() + "";
+                informacion[x][DESCRIPCION] = especiales.get(x).getDescription() + "";
+                informacion[x][PRECIO] = especiales.get(x).getPrice() + "";
                 informacion[x][CARRITOE] = btnCarritoE;
             }
         } catch (Exception e) {

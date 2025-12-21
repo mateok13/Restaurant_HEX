@@ -55,11 +55,11 @@ public class TablaRacionesHaP {
             for (var x = 0; x < informacion.length; x++) {
                 var btnCarritoR = new JButton("CarritoR");
                 btnCarritoR.setName("CarritoR");
-                informacion[x][ID] = raciones.get(x).getRacId() + "";
-                informacion[x][NOMBRE] = raciones.get(x).getNombre() + "";
-                informacion[x][TIPO] = raciones.get(x).getTipo() + "";
-                informacion[x][PRECIO] = raciones.get(x).getPrecio() + "";
-                informacion[x][DIA] = raciones.get(x).getMenuId() + "";
+                informacion[x][ID] = raciones.get(x).getIdPortionDay() + "";
+                informacion[x][NOMBRE] = raciones.get(x).getName() + "";
+                informacion[x][TIPO] = raciones.get(x).getCategoryPortion() + "";
+                informacion[x][PRECIO] = raciones.get(x).getPrice() + "";
+                informacion[x][DIA] = raciones.get(x).getIdMenuDay() + "";
                 informacion[x][CARRITOR] = btnCarritoR;
             }
         } catch (Exception e) {

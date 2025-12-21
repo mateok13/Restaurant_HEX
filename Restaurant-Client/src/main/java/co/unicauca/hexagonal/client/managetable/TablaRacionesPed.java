@@ -54,11 +54,11 @@ public class TablaRacionesPed {
                 var btnAgregar = new JButton("Agregar");
                 btnAgregar.setName("Agregar");
                 //btnAgregar.setSize(new Dimension (100,50));
-                informacion[x][ID] = raciones.get(x).getRacId() + "";
-                informacion[x][NOMBRE] = raciones.get(x).getNombre() + "";
-                informacion[x][TIPO] = raciones.get(x).getTipo() + "";
-                informacion[x][PRECIO] = raciones.get(x).getPrecio() + "";
-                informacion[x][DIA] = raciones.get(x).getMenuId() + "";
+                informacion[x][ID] = raciones.get(x).getIdPortionDay() + "";
+                informacion[x][NOMBRE] = raciones.get(x).getName() + "";
+                informacion[x][TIPO] = raciones.get(x).getCategoryPortion() + "";
+                informacion[x][PRECIO] = raciones.get(x).getPrice() + "";
+                informacion[x][DIA] = raciones.get(x).getIdMenuDay() + "";
                 informacion[x][AGREGAR] = btnAgregar;
             }
         } catch (Exception e) {

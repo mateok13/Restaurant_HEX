@@ -289,17 +289,17 @@ public class AddPortionDay extends JFrame {
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         var portionDayAdd = new PortionDay();
 
-        portionDayAdd.setNombre(this.txtNombre.getText());
-        portionDayAdd.setPrecio(parseInt(this.txtPrecio.getText()));
-        portionDayAdd.setMenuId(this.cbxDia.getSelectedIndex());
-        portionDayAdd.setTipo(CategoryPortionEnum.valueOf(this.cbxTipo.getSelectedItem().toString()));
+        portionDayAdd.setName(this.txtNombre.getText());
+        portionDayAdd.setPrice(parseInt(this.txtPrecio.getText()));
+        portionDayAdd.setIdMenuDay(this.cbxDia.getSelectedIndex());
+        portionDayAdd.setCategoryPortion(CategoryPortionEnum.valueOf(this.cbxTipo.getSelectedItem().toString()));
 
         if (!this.pathPhotoPortionDay.isEmpty() && !this.pathPhotoPortionDay.isBlank()) {
             var imageToByte = convertPhotoToByte(this.pathPhotoPortionDay);
-            portionDayAdd.setImagen(imageToByte);
+            portionDayAdd.setImage(imageToByte);
         }
 
-        var portionDayAdded = this.portionService.savePortionDay(portionDayAdd, this.restaurantCurrent.getId());
+        var portionDayAdded = this.portionService.savePortionDay(portionDayAdd, this.restaurantCurrent.getIdRestaurant());
         if (portionDayAdded != null) {
             this.manageResultIntPort.showMessageSuccesAction("Racion agregado con exito!");
             this.dispose();

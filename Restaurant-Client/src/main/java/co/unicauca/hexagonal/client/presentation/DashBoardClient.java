@@ -282,8 +282,8 @@ public class DashBoardClient extends JFrame {
 
         var restaurantCurrent = this.listRestaurants.get(row);
 
-        this.lblImagenRestaurante.setIcon(createIcon(restaurantCurrent.getImagen() != null
-                ? restaurantCurrent.getImagen()
+        this.lblImagenRestaurante.setIcon(createIcon(restaurantCurrent.getImage() != null
+                ? restaurantCurrent.getImage()
                 : this.resourceService.getResource("FOTONULA"),
                 this.lblImagenRestaurante.getWidth(),
                 this.lblImagenRestaurante.getHeight())
@@ -301,7 +301,7 @@ public class DashBoardClient extends JFrame {
         if (!buttonCurrent.getName().equals("Pedir"))
             return;
 
-        var order = new Order(this.clientCurrent.getIdCliente(), restaurantCurrent.getId());
+        var order = new Order(this.clientCurrent.getIdClient(), restaurantCurrent.getIdRestaurant());
         this.setVisible(false);
         var makeOrderFrame = new DashBoardOrder(order, this.clientCurrent);
         makeOrderFrame.addWindowListener(this.getWindowCloseEventByType());
@@ -377,7 +377,7 @@ public class DashBoardClient extends JFrame {
     }
     
     private void serviceListOrderHistory() throws Exception {
-        this.listOrderHistory = this.orderService.getHistoryOrder(this.clientCurrent.getIdCliente(), StatusOrderEnum.valueOf(this.statusOrderSelected));
+        this.listOrderHistory = this.orderService.getHistoryOrder(this.clientCurrent.getIdClient(), StatusOrderEnum.valueOf(this.statusOrderSelected));
     }
     
     private void setInitialTableValues() {
@@ -402,7 +402,7 @@ public class DashBoardClient extends JFrame {
     
     private String getNameUserDecrypt() {
         try {
-            return decrypt(this.clientCurrent.getNombre());
+            return decrypt(this.clientCurrent.getName());
         } catch (UnsupportedEncodingException ex) {
             this.manageResultIntPort.mapperResultExceptionInLogger(this.getName(), ex);
         }

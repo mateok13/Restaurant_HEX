@@ -31,9 +31,9 @@ public class ConfirmOrder extends JFrame {
         
         this.setVisible(true);
         this.initComponents();
-        var sumOrder = this.orderService.getSumAllOrder(this.clientCurrent.getIdCliente(), this.orderCurrent.getIdPedido());
-        var priceOrder = this.orderService.getPriceDomicilieOrder(this.clientCurrent.getIdCliente(), this.orderCurrent.getIdPedido());
-        var restaurantTax = this.orderService.getRestaurantTaxOrder(this.clientCurrent.getIdCliente(), this.orderCurrent.getIdPedido());
+        var sumOrder = this.orderService.getSumAllOrder(this.clientCurrent.getIdClient(), this.orderCurrent.getIdOrder());
+        var priceOrder = this.orderService.getPriceDomicilieOrder(this.clientCurrent.getIdClient(), this.orderCurrent.getIdOrder());
+        var restaurantTax = this.orderService.getRestaurantTaxOrder(this.clientCurrent.getIdClient(), this.orderCurrent.getIdOrder());
         this.lblSumaOrdenesR.setText(String.valueOf(sumOrder));
         this.lblPrecioDomicilio.setText(String.valueOf(priceOrder));
         this.lblImpuestoPedido.setText(String.valueOf(restaurantTax));
@@ -194,7 +194,7 @@ public class ConfirmOrder extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelarPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarPedidoActionPerformed
-        var orderUpdated = this.orderService.updateOrder(this.orderCurrent, this.orderCurrent.getIdPedido(), StatusOrderEnum.CANCELADO);
+        var orderUpdated = this.orderService.updateOrder(this.orderCurrent, this.orderCurrent.getIdOrder(), StatusOrderEnum.CANCELADO);
         if (orderUpdated == null) {
             this.manageResultIntPort.returnResultErrorGeneric("Error", "No se pudo cancelar el pedido, revisa nuevamente");
             return;
@@ -204,7 +204,7 @@ public class ConfirmOrder extends JFrame {
     }//GEN-LAST:event_btnCancelarPedidoActionPerformed
 
     private void btnPagarPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarPedidoActionPerformed
-        var orderUpdated = this.orderService.updateOrder(this.orderCurrent, this.orderCurrent.getIdPedido(), StatusOrderEnum.PAGADO);
+        var orderUpdated = this.orderService.updateOrder(this.orderCurrent, this.orderCurrent.getIdOrder(), StatusOrderEnum.PAGADO);
         if (orderUpdated == null) {
             this.manageResultIntPort.returnResultErrorGeneric("Error", "No se pudo pagar el pedido, revisa nuevamente");
             return;

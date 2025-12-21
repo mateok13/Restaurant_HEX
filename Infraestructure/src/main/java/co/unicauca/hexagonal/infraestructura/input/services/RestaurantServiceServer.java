@@ -43,14 +43,14 @@ public class RestaurantServiceServer implements IProcessService {
         List<Restaurant> responseListDto = null;
         if (requestDto.getAction().equals("GET") && requestDto.getPayload() == null) {
             responseListDto = this.restaurantService.getAllRestaurants();
-        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getId() != 0) {
-            responseDto = this.restaurantService.getRestaurant(requestDto.getPayload().getId());
-        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getIdCliente() != 0) {
-            responseListDto = this.restaurantService.getRestaurantsByClient(requestDto.getPayload().getIdCliente());
+        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getIdRestaurant() != 0) {
+            responseDto = this.restaurantService.getRestaurant(requestDto.getPayload().getIdRestaurant());
+        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getIdClient() != 0) {
+            responseListDto = this.restaurantService.getRestaurantsByClient(requestDto.getPayload().getIdClient());
         } else if (requestDto.getAction().equals("POST")) {
             responseDto = this.restaurantService.saveRestaurant(requestDto.getPayload());
-        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getCodigo() != null) {
-            responseListDto = this.restaurantService.getRestaurantByType(requestDto.getPayload().getCodigo());
+        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getCode() != null) {
+            responseListDto = this.restaurantService.getRestaurantByType(requestDto.getPayload().getCode());
         }
         
         var responseJson = convertDtoToJson(responseListDto == null 

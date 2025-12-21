@@ -8,34 +8,38 @@ import java.util.List;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class MenuDay {
+    
     /**
      * identificador del menu.
      */
-    private int idMenu;
+    private int idMenuDay;
+    
     /**
      * dia de la semana al que se encuentra asociado
      */
-    private DayOfWeekEnum diaSem;
+    private DayOfWeekEnum dayOfWeek;
+    
     /**
      * identificador del restaurante al que se asocia.
      */
-    private int resId;
+    private int idRestaurant;
     
     private List<PortionDay> portions;
     
     private String typeMenu;
 
     public MenuDay() {}
+    
     /**
      * constructor parametrizado
-     * @param idMenu idntificador del menu
-     * @param diaSem dia de la semana que representa
-     * @param resId  identificador del restaurante al que esta asociado
+     * @param idMenuDay idntificador del menu
+     * @param dayOfWeek dia de la semana que representa
+     * @param idRestaurant  identificador del restaurante al que esta asociado
      */
-    public MenuDay(int idMenu, DayOfWeekEnum diaSem, int resId) {
-        this.idMenu = idMenu;
-        this.diaSem = diaSem;
-        this.resId = resId;
+    public MenuDay(int idMenuDay, DayOfWeekEnum dayOfWeek, int idRestaurant) {
+        this.idMenuDay = idMenuDay;
+        this.dayOfWeek = dayOfWeek;
+        this.idRestaurant = idRestaurant;
         this.portions = new ArrayList<>();
         this.typeMenu = null;
     }
@@ -44,35 +48,35 @@ public class MenuDay {
      * Getter y setter
      * @return 
      */
-    public int getIdMenu() {
-        return idMenu;
+    public int getIdMenuDay() {
+        return idMenuDay;
     }
 
-    public void setIdMenu(int idMenu) {
-        this.idMenu = idMenu;
+    public void setIdMenuDay(int idMenuDay) {
+        this.idMenuDay = idMenuDay;
     }
 
-    public DayOfWeekEnum getDiaSem() {
-        return diaSem;
+    public DayOfWeekEnum getDayOfWeek() {
+        return dayOfWeek;
     }
 
-    public void setDiaSem(DayOfWeekEnum diaSem) {
-        this.diaSem = diaSem;
+    public void setDayOfWeek(DayOfWeekEnum dayOfWeek) {
+        this.dayOfWeek = dayOfWeek;
     }
 
-    public int getResId() {
-        return resId;
+    public int getIdRestaurant() {
+        return idRestaurant;
     }
 
-    public void setResId(int resId) {
-        this.resId = resId;
+    public void setIdRestaurant(int idRestaurant) {
+        this.idRestaurant = idRestaurant;
     }
     
     public List<PortionDay> getPortions() {
         return this.portions;
     }
     
-    public void setPortions(PortionDay portionDay) {
+    public void addPortions(PortionDay portionDay) {
         this.portions.add(portionDay);
     }
     

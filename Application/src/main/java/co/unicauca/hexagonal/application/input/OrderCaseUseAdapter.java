@@ -39,8 +39,8 @@ public class OrderCaseUseAdapter implements OrderCaseUseIntPort {
 
     @Override
     public Order updateOrder(Order order, int idOrder) {
-        if (order.getEstado() == StatusOrderEnum.PAGADO && order.getFechaPagado() == null) {
-            order.setFechaPagado(LocalDateTime.now());
+        if (order.getStatusOrder() == StatusOrderEnum.PAGADO && order.getDatePayed() == null) {
+            order.setDatePayed(LocalDateTime.now());
         }
         Order orderUpdate = this.orderGatewayIntPort.updateOrder(order, idOrder);
         if (orderUpdate == null) {
@@ -75,7 +75,7 @@ public class OrderCaseUseAdapter implements OrderCaseUseIntPort {
         }
         List<Order> orderHistoryFilteredByClient = orderHistoryList
                 .stream()
-                .filter(order -> order.getCliente() == idClient && order.getEstado() == statusOrder)
+                .filter(order -> order.getIdClient() == idClient && order.getStatusOrder() == statusOrder)
                 .toList();
         
         if (orderHistoryFilteredByClient.isEmpty()) {

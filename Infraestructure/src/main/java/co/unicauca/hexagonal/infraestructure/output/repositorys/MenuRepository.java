@@ -45,7 +45,7 @@ public class MenuRepository implements IMenuRepository {
                                 result.getInt(7)
                         );
                 var menuDay = new MenuDay(result.getInt(6), DayOfWeekEnum.valueOf(dayOfWeek), idRestaurant);
-                menuDay.setPortions(portion);
+                menuDay.addPortions(portion);
                 listMenuForDays.add(menuDay);
             }
             System.out.println("getListMenuDay: " + convertDtoToJson(listMenuForDays));
@@ -117,7 +117,7 @@ public class MenuRepository implements IMenuRepository {
                                 result.getInt(8)
                         );
                 var menuDay = new MenuDay(result.getInt(6), DayOfWeekEnum.valueOf(result.getString(7)), idRestaurant);
-                menuDay.setPortions(portion);
+                menuDay.addPortions(portion);
                 listMenuForAllDays.add(menuDay);
             }
             System.out.println("getListMenuDayAll: " + convertDtoToJson(listMenuForAllDays));

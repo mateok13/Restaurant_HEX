@@ -279,15 +279,15 @@ public class AddDishSpecial extends JFrame {
      */
     private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
         var dishSpecialAdd = new DishSpecial();
-        dishSpecialAdd.setNombre(this.txtNombre.getText());
-        dishSpecialAdd.setDescripcion(this.txtDescripcion.getText());
-        dishSpecialAdd.setPrecio(parseInt(this.txtPrecio.getText()));
-        dishSpecialAdd.setMenuEsp(this.menuSpecialCurrent.getMenuEsp());
+        dishSpecialAdd.setName(this.txtNombre.getText());
+        dishSpecialAdd.setDescription(this.txtDescripcion.getText());
+        dishSpecialAdd.setPrice(parseInt(this.txtPrecio.getText()));
+        dishSpecialAdd.setIdMenuDishSpecial(this.menuSpecialCurrent.getIdMenuDishSpecial());
         dishSpecialAdd.setRestaurantId(this.menuSpecialCurrent.getRestaurantId());
         
         if (!this.pathPhotoDishSpecial.isEmpty() && !this.pathPhotoDishSpecial.isBlank()) {
             var imageToByte = convertPhotoToByte(this.pathPhotoDishSpecial);
-            dishSpecialAdd.setImagen(imageToByte);
+            dishSpecialAdd.setImage(imageToByte);
         } 
         
         var dishSpecialAdded = this.dishSpecialService.saveDishSpecial(dishSpecialAdd);

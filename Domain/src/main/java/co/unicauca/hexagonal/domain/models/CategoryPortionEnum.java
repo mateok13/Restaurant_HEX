@@ -5,5 +5,5 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public enum CategoryPortionEnum {
-    BASE,ENTRADA,CARNE,PRINCIPIO,BEBIDA
+    BASE, ENTRADA, CARNE, PRINCIPIO, BEBIDA
 }

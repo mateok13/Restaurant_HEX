@@ -47,8 +47,8 @@ public class ClientCaseUseAdapter implements ClientCaseUseIntPort {
         List<Client> clientsFound = allClients
                 .stream()
                 .filter(clientFilter -> 
-                        client.getNombre().equals(clientFilter.getNombre()) 
-                                && client.getContrasenia().equals(clientFilter.getContrasenia())).toList();
+                        client.getName().equals(clientFilter.getName()) 
+                                && client.getPassword().equals(clientFilter.getPassword())).toList();
         
         
         if(clientsFound.isEmpty()) {
@@ -57,6 +57,6 @@ public class ClientCaseUseAdapter implements ClientCaseUseIntPort {
             return null;
         }
         
-        return this.clientGatewayIntPort.getClient(clientsFound.getFirst().getIdCliente());
+        return this.clientGatewayIntPort.getClient(clientsFound.getFirst().getIdClient());
     }
 }

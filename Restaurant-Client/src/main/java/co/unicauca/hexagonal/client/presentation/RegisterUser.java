@@ -323,15 +323,15 @@ public class RegisterUser extends JFrame {
                 return;
             }
             
-            client.setNombre(this.txtNombreUsu.getText());
-            client.setContrasenia(this.txtContraseña.getText());
-            client.setCarrera(parseInt(this.txtCarrera.getText()));
-            client.setCalle(parseInt(this.txtCalle.getText()));
-            client.setTipo(TypeClientEnum.valueOf((String) this.cbxTipoCliente.getSelectedItem()));
+            client.setName(this.txtNombreUsu.getText());
+            client.setPassword(this.txtContraseña.getText());
+            client.setRace(parseInt(this.txtCarrera.getText()));
+            client.setStreet(parseInt(this.txtCalle.getText()));
+            client.setTypeClient(TypeClientEnum.valueOf((String) this.cbxTipoCliente.getSelectedItem()));
 
             if (!this.pathPhotoProfile.equals("")) {
                 var imageToByte = convertPhotoToByte(this.pathPhotoProfile);
-                client.setImagen(imageToByte);
+                client.setImage(imageToByte);
             }
 
             var clientSave = clientService.saveClient(this.client);

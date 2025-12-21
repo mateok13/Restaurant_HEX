@@ -5,22 +5,26 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class HistoryOrder {
+    
     /**
      * identificador del pedido
      */
-    private int idPed;
+    private int idOrder;
+    
     /**
      * nombre del pedido
      */
-    private String nombre;
+    private String name;
+    
     /**
      * fecha en la que fue creado el pedido
      */
-    private String fechaCreado;
+    private String dateCreated;
+    
     /**
      * fecha en la que es pagado el pedido
      */
-    private String fechaPagado;
+    private String datePayed;
     
     /**
      * constructor por defecto
@@ -29,51 +33,51 @@ public class HistoryOrder {
     
     /**
      * constructor parametrizado
-     * @param idPed identificador
-     * @param nombre 
-     * @param fechaCreado fecha en la que se crea el pedido
-     * @param fechaPagado fecha en la que se paga
+     * @param idOrder identificador
+     * @param name 
+     * @param dateCreated fecha en la que se crea el pedido
+     * @param datePayed fecha en la que se paga
      */
-    public HistoryOrder(int idPed, String nombre, String fechaCreado, String fechaPagado) {
-        this.idPed = idPed;
-        this.nombre = nombre;
-        this.fechaCreado = fechaCreado;
-        this.fechaPagado = fechaPagado;
+    public HistoryOrder(int idOrder, String name, String dateCreated, String datePayed) {
+        this.idOrder = idOrder;
+        this.name = name;
+        this.dateCreated = dateCreated;
+        this.datePayed = datePayed;
     }
 
     /**
      * Getter y Setter
      * @return 
      */
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getFechaCreado() {
-        return fechaCreado;
+    public String getDateCreated() {
+        return dateCreated;
     }
 
-    public void setFechaCreado(String fechaCreado) {
-        this.fechaCreado = fechaCreado;
+    public void setDateCreated(String dateCreated) {
+        this.dateCreated = dateCreated;
     }
 
-    public String getFechaPagado() {
-        return fechaPagado;
+    public String getDatePayed() {
+        return datePayed;
     }
 
-    public void setFechaPagado(String fechaPagado) {
-        this.fechaPagado = fechaPagado;
+    public void setDatePayed(String datePayed) {
+        this.datePayed = datePayed;
     }
 
-    public int getIdPed() {
-        return idPed;
+    public int getIdOrder() {
+        return idOrder;
     }
 
-    public void setIdPed(int idPed) {
-        this.idPed = idPed;
+    public void setIdOrder(int idOrder) {
+        this.idOrder = idOrder;
     }  
 }

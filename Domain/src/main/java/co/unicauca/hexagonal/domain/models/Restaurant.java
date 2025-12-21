@@ -5,115 +5,124 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class Restaurant {
+    
     /**
      * identificador del restaurante, incremental
      */
-    private int id;
+    private int idRestaurant;
+    
     /**
      * identificador del cleinte o due�o asociado
      */
-    private int idCliente;
+    private int idClient;
+    
     /**
      * codigo del restaurante, o agrupacion
      */
-    private String codigo;
+    private String code;
+    
     /**
      * cnombre del restaurante
      */
-    private String nombre;
+    private String name;
+    
     /**
      * imagen en un arreglo de bites que reprentan el restaurante
      */
-    private byte[] imagen;
+    private byte[] image;
+    
     /**
      * direccion
      */
-    private int calle;
+    private int street;
+    
     /**
      *direccion
      */ 
-    private int carrera;
+    private int race;
+    
     /**
      * constructor por defecto
      */
     public Restaurant() {}
+    
     /**
     * constructor parametrizado
-    * @param id identificador del rataurante
-    * @param idcliente usuario asociado
-    * @param codigo 
-    * @param nombre
-    * @param imagen imagen que representa el restaurante
-    * @param carrera direccion
-    * @param calle direccion
+    * @param idRestaurant identificador del rataurante
+    * @param idClient usuario asociado
+    * @param code 
+    * @param name
+    * @param image imagen que representa el restaurante
+    * @param race direccion
+    * @param street direccion
     */
-    public Restaurant(int id,int idcliente, String codigo, String nombre, byte[] imagen, int carrera,int calle) {
-        this.id = id;
-        this.idCliente = idcliente;
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.imagen = imagen;
-        this.calle = calle;
-        this.carrera = carrera;
+    public Restaurant(int idRestaurant, int idClient, String code, String name, byte[] image, int race, int street) {
+        this.idRestaurant = idRestaurant;
+        this.idClient = idClient;
+        this.code = code;
+        this.name = name;
+        this.image = image;
+        this.street = street;
+        this.race = race;
     }
     
     /**
      * Getter y setter
      * @return 
      */
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public int getId() {
-        return id;
+    public int getIdRestaurant() {
+        return idRestaurant;
     }
 
-    public void setId(int id) {
-        this.id = id;
+    public void setIdRestaurant(int idRestaurant) {
+        this.idRestaurant = idRestaurant;
     }
 
-    public byte[] getImagen() {
-        return imagen;
+    public byte[] getImage() {
+        return image;
     }
 
-    public void setImagen(byte[] imagen) {
-        this.imagen = imagen;
+    public void setImage(byte[] image) {
+        this.image = image;
     }
     
-    public String getCodigo() {
-        return codigo;
+    public String getCode() {
+        return code;
     }
 
-    public void setCodigo(String codigo) {
-        this.codigo = codigo;
+    public void setCode(String code) {
+        this.code = code;
     }
     
-    public int getCarrera() {
-        return carrera;
+    public int getRace() {
+        return race;
     }
 
-    public void setCarrera(int carrera) {
-        this.carrera = carrera;
+    public void setRace(int race) {
+        this.race = race;
     }
 
-    public int getCalle() {
-        return calle;
+    public int getStreet() {
+        return street;
     }
 
-    public void setCalle(int calle) {
-        this.calle = calle;
+    public void setStreet(int street) {
+        this.street = street;
     }
 
-    public int getIdCliente() {
-        return idCliente;
+    public int getIdClient() {
+        return idClient;
     }
 
-    public void setIdCliente(int idCliente) {
-        this.idCliente = idCliente;
+    public void setIdClient(int idClient) {
+        this.idClient = idClient;
     }   
 }

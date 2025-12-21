@@ -42,30 +42,30 @@ public class OrderServiceServer implements IProcessService {
         List<Order> responseListDto = null;
         var priceValue = 0;
         
-        if (requestDto.getAction().equals("POST") && requestDto.getPayload().getIdPedido() == 0) {
+        if (requestDto.getAction().equals("POST") && requestDto.getPayload().getIdOrder() == 0) {
             responseDto = this.orderCaseUseIntPort.saveOrder(requestDto.getPayload());
         } else if (requestDto.getAction().equals("POST")) {
             responseDto = this.orderCaseUseIntPort.updateOrder(
                     requestDto.getPayload(), 
-                    requestDto.getPayload().getIdPedido()
+                    requestDto.getPayload().getIdOrder()
             );
         } else if (requestDto.getAction().equals("DELETE")) {
-            responseDto = this.orderCaseUseIntPort.deleteOrder(requestDto.getPayload().getIdPedido())
+            responseDto = this.orderCaseUseIntPort.deleteOrder(requestDto.getPayload().getIdOrder())
                     ? new Order()
                     : null;
-        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getResId() != 0) {
-            responseListDto = this.orderCaseUseIntPort.getOrderByRestaurante(requestDto.getPayload().getResId());
-        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getCliente() != 0 && requestDto.getPayload().getEstado() != null) {
+        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getIdRestaurant() != 0) {
+            responseListDto = this.orderCaseUseIntPort.getOrderByRestaurante(requestDto.getPayload().getIdRestaurant());
+        } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getIdClient() != 0 && requestDto.getPayload().getStatusOrder() != null) {
             responseListDto = this.orderCaseUseIntPort.getHistoryOrder(
-                    requestDto.getPayload().getCliente(), 
-                    requestDto.getPayload().getEstado()
+                    requestDto.getPayload().getIdClient(), 
+                    requestDto.getPayload().getStatusOrder()
             );
         } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getTypeOrder().equals("priceDomicilieOrder")) {
-            priceValue = this.orderCaseUseIntPort.getPriceDomicilieOrder(requestDto.getPayload().getCliente(), requestDto.getPayload().getIdPedido());
+            priceValue = this.orderCaseUseIntPort.getPriceDomicilieOrder(requestDto.getPayload().getIdClient(), requestDto.getPayload().getIdOrder());
         } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getTypeOrder().equals("restaurantTaxOrder")) {
-            priceValue = this.orderCaseUseIntPort.getPriceDomicilieOrder(requestDto.getPayload().getCliente(), requestDto.getPayload().getIdPedido());
+            priceValue = this.orderCaseUseIntPort.getPriceDomicilieOrder(requestDto.getPayload().getIdClient(), requestDto.getPayload().getIdOrder());
         } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getTypeOrder().equals("sumAllOrder")) {
-            priceValue = this.orderCaseUseIntPort.getSumAllOrder(requestDto.getPayload().getCliente(), requestDto.getPayload().getIdPedido());
+            priceValue = this.orderCaseUseIntPort.getSumAllOrder(requestDto.getPayload().getIdClient(), requestDto.getPayload().getIdOrder());
         }
         
         var responseJson = responseDto != null 

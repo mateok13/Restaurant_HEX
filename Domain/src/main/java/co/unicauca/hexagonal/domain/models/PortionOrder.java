@@ -5,85 +5,91 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class PortionOrder {
+    
     /**
      * identificador de la ración pedido
      */
-    private int racpId;
+    private int idPortionDayOrder;
+    
     /**
      * Identificador del pedido
      */
-    private int pedId;
+    private int idOrder;
+    
     /**
      * identificador de la racion
      */
-    private int racId;
+    private int idPortionDay;
+    
     /**
      * cantidad
      */
-    private int cantidad;
+    private int quantity;
     
     /**
     * constructor por defecto
     */
     public PortionOrder() {}
+    
     /**
      * constructor por parametrizado
-     * @param racpId identificador 
-     * @param pedId identificador
-     * @param racId identificador de la racion
-     * @param cantidad cantidad del pedido
+     * @param idPortionDayOrder identificador 
+     * @param idOrder identificador
+     * @param IdPortionDay identificador de la racion
+     * @param quantity cantidad del pedido
      */
-    public PortionOrder(int racpId, int pedId, int racId, int cantidad) {
-        this.racpId = racpId;
-        this.pedId = pedId;
-        this.racId = racId;
-        this.cantidad = cantidad;
+    public PortionOrder(int idPortionDayOrder, int idOrder, int IdPortionDay, int quantity) {
+        this.idPortionDayOrder = idPortionDayOrder;
+        this.idOrder = idOrder;
+        this.idPortionDay = IdPortionDay;
+        this.quantity = quantity;
     }
+    
     /**
      * constructor parametrizado
-     * @param pedId  identificador del pedido
-     * @param racId identificador de la racion
-     * @param cantidad  cantidad del pedido
+     * @param idOrder  identificador del pedido
+     * @param idPortionDay identificador de la racion
+     * @param quantity  cantidad del pedido
      */
-    public PortionOrder(int pedId, int racId, int cantidad) {
-        this.pedId = pedId;
-        this.racId = racId;
-        this.cantidad = cantidad;
+    public PortionOrder(int idOrder, int idPortionDay, int quantity) {
+        this.idOrder = idOrder;
+        this.idPortionDay = idPortionDay;
+        this.quantity = quantity;
     }
 
     /**
      * Getter y setter
      * @return 
      */
-    public int getRacpId() {
-        return racpId;
+    public int getIdPortionDayOrder() {
+        return idPortionDayOrder;
     }
 
-    public void setRacpId(int racpId) {
-        this.racpId = racpId;
+    public void setIdPortionDayOrder(int idPortionDayOrder) {
+        this.idPortionDayOrder = idPortionDayOrder;
     }
 
-    public int getPedId() {
-        return pedId;
+    public int getIdOrder() {
+        return idOrder;
     }
 
-    public void setPedId(int pedId) {
-        this.pedId = pedId;
+    public void setIdOrder(int idOrder) {
+        this.idOrder = idOrder;
     }
 
-    public int getRacId() {
-        return racId;
+    public int getIdPortionDay() {
+        return idPortionDay;
     }
 
-    public void setRacId(int racId) {
-        this.racId = racId;
+    public void setIdPortionDay(int idPortionDay) {
+        this.idPortionDay = idPortionDay;
     }
 
-    public int getCantidad() {
-        return cantidad;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }   
 }

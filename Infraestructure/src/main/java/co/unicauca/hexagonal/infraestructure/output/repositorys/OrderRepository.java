@@ -29,8 +29,8 @@ public class OrderRepository implements IOrderRepository {
             String sql = "INSERT INTO pedido (cli_id, res_id) "
                     + "VALUES (?, ?)";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, order.getCliente());
-            pstmt.setInt(2, order.getResId());
+            pstmt.setInt(1, order.getIdClient());
+            pstmt.setInt(2, order.getIdRestaurant());
             var result = pstmt.executeUpdate();
             System.out.println("AddOrder: " + result);
             orderSaved = order;
@@ -52,11 +52,11 @@ public class OrderRepository implements IOrderRepository {
                     + "ped_fecha_creado = ?, ped_fecha_pagado = ? WHERE ped_id = ? "
                     + "AND cli_id = ?";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, order.getEstado().toString());
-            pstmt.setObject(2, order.getFechaCreado());
-            pstmt.setObject(3, order.getFechaPagado());
+            pstmt.setString(1, order.getStatusOrder().toString());
+            pstmt.setObject(2, order.getDateCreated());
+            pstmt.setObject(3, order.getDatePayed());
             pstmt.setInt(4, orderId);
-            pstmt.setInt(5, order.getCliente());
+            pstmt.setInt(5, order.getIdClient());
             var result = pstmt.executeUpdate();
             System.out.println("updateorder: " + result);
             orderUpdate = order;
@@ -263,9 +263,9 @@ public class OrderRepository implements IOrderRepository {
              String sql = "INSERT INTO racionpedido (ped_id, rac_id, rac_cantidad) "
                      + "VALUES (?, ?, ?)";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, portionOrder.getPedId());
-            pstmt.setInt(2, portionOrder.getRacId());
-            pstmt.setInt(3, portionOrder.getCantidad());
+            pstmt.setInt(1, portionOrder.getIdOrder());
+            pstmt.setInt(2, portionOrder.getIdPortionDay());
+            pstmt.setInt(3, portionOrder.getQuantity());
             
             var result = pstmt.executeUpdate();
             portionOrderAdded = portionOrder;
@@ -287,7 +287,7 @@ public class OrderRepository implements IOrderRepository {
         try (Connection conn = MysqlConnectionPool.startConnection()) {
              String sql = "UPDATE racionpedido SET rac_cantidad = ? WHERE racp_id = ?";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, portionOrder.getCantidad());
+            pstmt.setInt(1, portionOrder.getQuantity());
             pstmt.setInt(2, idPortionOrder);
             
             var result = pstmt.executeUpdate();
@@ -333,9 +333,9 @@ public class OrderRepository implements IOrderRepository {
              String sql = "INSERT INTO platoespecialpedido (ped_id, plae_id, plae_cantidad) "
                      + "VALUES (?, ?, ?)";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, dishSpecialOrder.getPedId());
-            pstmt.setInt(2, dishSpecialOrder.getPlaeId());
-            pstmt.setInt(3, dishSpecialOrder.getCantidad());
+            pstmt.setInt(1, dishSpecialOrder.getIdOrder());
+            pstmt.setInt(2, dishSpecialOrder.getIdDishSpecial());
+            pstmt.setInt(3, dishSpecialOrder.getQuantity());
             
             var result = pstmt.executeUpdate();
             dishSpecialOrderAdded = dishSpecialOrder;
@@ -357,7 +357,7 @@ public class OrderRepository implements IOrderRepository {
         try (Connection conn = MysqlConnectionPool.startConnection()) {
              String sql = "UPDATE platoespecialpedido SET plae_cantidad = ? WHERE plaep_id = ?";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, dishSpecialOrder.getCantidad());
+            pstmt.setInt(1, dishSpecialOrder.getQuantity());
             pstmt.setInt(2, idDishSpecialOrder);
             
             var result = pstmt.executeUpdate();

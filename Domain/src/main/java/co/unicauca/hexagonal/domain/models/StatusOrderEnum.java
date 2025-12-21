@@ -5,5 +5,5 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public enum StatusOrderEnum {
-    CREADO,PAGADO,CANCELADO
+    CREADO, PAGADO, CANCELADO
 }

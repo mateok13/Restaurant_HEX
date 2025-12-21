@@ -39,7 +39,7 @@ public class ResourceServiceServer implements IProcessService {
         byte [] responseDto = null;
         
         if (requestDto.getAction().equals("GET")) {
-            responseDto = this.resourceCaseUseIntPort.getResource(requestDto.getPayload().getNombre());
+            responseDto = this.resourceCaseUseIntPort.getResource(requestDto.getPayload().getName());
         }
         
         var responseJson = responseDto != null 

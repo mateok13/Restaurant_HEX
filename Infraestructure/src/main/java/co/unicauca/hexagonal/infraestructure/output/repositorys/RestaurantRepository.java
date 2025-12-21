@@ -87,12 +87,12 @@ public class RestaurantRepository implements IRestaurantRepository {
             String sql = "INSERT INTO restaurante (res_id, res_codigo, res_nombre, res_foto, res_carrera, res_calle) "
                     + "VALUES (?, ?, ?, ?, ?, ?)";
             var pstmt = conn.prepareStatement(sql);
-            pstmt.setInt(1, restaurant.getIdCliente());
-            pstmt.setString(2, restaurant.getCodigo());
-            pstmt.setString(3, restaurant.getNombre());
-            pstmt.setBytes(4, restaurant.getImagen());
-            pstmt.setInt(5, restaurant.getCarrera());
-            pstmt.setInt(6, restaurant.getCalle());
+            pstmt.setInt(1, restaurant.getIdClient());
+            pstmt.setString(2, restaurant.getCode());
+            pstmt.setString(3, restaurant.getName());
+            pstmt.setBytes(4, restaurant.getImage());
+            pstmt.setInt(5, restaurant.getRace());
+            pstmt.setInt(6, restaurant.getStreet());
             var result = pstmt.executeUpdate();
             System.out.println("saveRestaurant: " + result);
             restaurantSaved = restaurant;

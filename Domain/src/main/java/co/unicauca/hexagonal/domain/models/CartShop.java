@@ -4,49 +4,49 @@ package co.unicauca.hexagonal.domain.models;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class CartShop{
-    private int idCarrito;
-    private String nombre;
-    private int precio;
-    private int cantidad;
+    private int idCartShop;
+    private String name;
+    private int price;
+    private int quantity;
     
     public CartShop(){}
     
-    public CartShop(int idCarrito, String nombre, int precio, int cantidad) {
-        this.idCarrito = idCarrito;
-        this.nombre = nombre;
-        this.precio = precio;
-        this.cantidad = cantidad;
+    public CartShop(int idCartShop, String name, int price, int quantity) {
+        this.idCartShop = idCartShop;
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
     }
     
-    public int getIdCarrito() {
-        return idCarrito;
+    public int getIdCartShop() {
+        return idCartShop;
     }
 
-    public void setIdCarrito(int idCarrito) {
-        this.idCarrito = idCarrito;
+    public void setIdCartShop(int idCartShop) {
+        this.idCartShop = idCartShop;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public int getPrecio() {
-        return precio;
+    public int getPrice() {
+        return price;
     }
 
-    public void setPrecio(int precio) {
-        this.precio = precio;
+    public void setPrice(int price) {
+        this.price = price;
     }
 
-    public int getCantidad() {
-        return cantidad;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     } 
 }

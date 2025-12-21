@@ -50,10 +50,10 @@ public class TablaCarritoRacionCf {
         try {
             informacion=new Object[carritoR.size()][tamaño];
             for (var x = 0; x < informacion.length; x++) {
-                informacion[x][ID] = carritoR.get(x).getIdCarrito() + "";
-                informacion[x][NOMBRE] = carritoR.get(x).getNombre() + "";
-                informacion[x][PRECIO] = carritoR.get(x).getPrecio() + "";
-                informacion[x][CANTIDAD] = carritoR.get(x).getCantidad() + "";
+                informacion[x][ID] = carritoR.get(x).getIdCartShop() + "";
+                informacion[x][NOMBRE] = carritoR.get(x).getName() + "";
+                informacion[x][PRECIO] = carritoR.get(x).getPrice() + "";
+                informacion[x][CANTIDAD] = carritoR.get(x).getQuantity() + "";
             }
         } catch (Exception e) {
             System.out.println("Error al crear la tabla: "+e.getMessage());

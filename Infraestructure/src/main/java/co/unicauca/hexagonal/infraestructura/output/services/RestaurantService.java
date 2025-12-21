@@ -33,7 +33,7 @@ public class RestaurantService extends ManageAccessSocket {
     public Restaurant getRestaurant(int idRestaurant) {
         Restaurant restaurantSaved = null;
         var restaurantSend = new Restaurant();
-        restaurantSend.setId(idRestaurant);
+        restaurantSend.setIdRestaurant(idRestaurant);
         Protocol protocolRequest = new Protocol<Integer>();
         protocolRequest.setAction("GET");
         protocolRequest.setPayload(restaurantSend);
@@ -65,7 +65,7 @@ public class RestaurantService extends ManageAccessSocket {
     public List<Restaurant> getRestaurantsByClient(int idClient) {
         List<Restaurant> restaurantsList = new ArrayList<>();
         var restaurant = new Restaurant();
-        restaurant.setIdCliente(idClient);
+        restaurant.setIdClient(idClient);
         Protocol protocolRequest = new Protocol<Restaurant>();
         protocolRequest.setAction("GET");
         protocolRequest.setPayload(restaurant);
@@ -82,7 +82,7 @@ public class RestaurantService extends ManageAccessSocket {
     public List<Restaurant> getRestaurantByType(String typeCode) {
         List<Restaurant> restaurantsList = new ArrayList<>();
         var restaurantRequest = new Restaurant();
-        restaurantRequest.setCodigo(typeCode);
+        restaurantRequest.setCode(typeCode);
         Protocol protocolRequest = new Protocol<Restaurant>();
         protocolRequest.setAction("GET");
         protocolRequest.setPayload(restaurantRequest);

@@ -42,9 +42,9 @@ public class CartServiceServer implements IProcessService {
         
         List<CartShop> responseDto = null;
         if (requestDto.getAction().equals("GET") && requestDto.getPayload().getTypeOrder().equals("DishSpecial")) {
-            responseDto = this.cartCaseUseIntPort.getCartDishSpecialByClientOrder(requestDto.getPayload().getCliente(), requestDto.getPayload().getIdPedido());
+            responseDto = this.cartCaseUseIntPort.getCartDishSpecialByClientOrder(requestDto.getPayload().getIdClient(), requestDto.getPayload().getIdOrder());
         } else if (requestDto.getAction().equals("GET") && requestDto.getPayload().getTypeOrder().equals("PortionDay")) {
-            responseDto = this.cartCaseUseIntPort.getCartPortionDayByClientOrder(requestDto.getPayload().getCliente(), requestDto.getPayload().getIdPedido());
+            responseDto = this.cartCaseUseIntPort.getCartPortionDayByClientOrder(requestDto.getPayload().getIdClient(), requestDto.getPayload().getIdOrder());
         }
         
         var responseJson = responseDto != null 

@@ -29,7 +29,7 @@ public class DishSpecialService extends ManageAccessSocket {
 
     public DishSpecial updateDishSpecial(DishSpecial dishSpecial, int idDishSpecial) {
         DishSpecial dishSpecialUpdated = null;
-        dishSpecial.setMenuEsp(idDishSpecial);
+        dishSpecial.setIdMenuDishSpecial(idDishSpecial);
         var protocolRequest = new Protocol<DishSpecial>();
         protocolRequest.setAction("POST");
         protocolRequest.setResource("dishSpecial");
@@ -45,7 +45,7 @@ public class DishSpecialService extends ManageAccessSocket {
     public boolean deleteDishSpecial(int idDishSpecial) {
         boolean isDeletedDishSpecial = false;
         var dishSpecial = new DishSpecial();
-        dishSpecial.setMenuEsp(idDishSpecial);
+        dishSpecial.setIdMenuDishSpecial(idDishSpecial);
         var protocolRequest = new Protocol<DishSpecial>();
         protocolRequest.setAction("POST");
         protocolRequest.setResource("dishSpecial");

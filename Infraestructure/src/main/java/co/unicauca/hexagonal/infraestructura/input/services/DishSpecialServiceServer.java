@@ -41,9 +41,9 @@ public class DishSpecialServiceServer implements IProcessService {
         if (requestDto.getAction().equals("POST")) {
             responseDto = this.dishSpecialCaseUseIntPort.saveDishSpecial(requestDto.getPayload());
         } else if (requestDto.getAction().equals("PUT")) {
-            responseDto = this.dishSpecialCaseUseIntPort.updateDishSpecial(requestDto.getPayload(), requestDto.getPayload().getMenuEsp());
+            responseDto = this.dishSpecialCaseUseIntPort.updateDishSpecial(requestDto.getPayload(), requestDto.getPayload().getIdMenuDishSpecial());
         } else if (requestDto.getAction().equals("DELETE")) {
-            responseDto = this.dishSpecialCaseUseIntPort.deleteDishSpecial(requestDto.getPayload().getMenuEsp()) ? new DishSpecial() : null;
+            responseDto = this.dishSpecialCaseUseIntPort.deleteDishSpecial(requestDto.getPayload().getIdMenuDishSpecial()) ? new DishSpecial() : null;
         } else if (requestDto.getAction().equals("GET")) {
             responseDto = this.dishSpecialCaseUseIntPort.getMenuSpecialByRestaurant(requestDto.getPayload().getRestaurantId());
         }

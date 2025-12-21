@@ -11,127 +11,129 @@ import java.util.logging.Logger;
  */
 public class ClientCryptography extends Client {
     private Client clientCrypt;
+    
     /**
      * constructor por defecto
      */
     public ClientCryptography() {
         this.clientCrypt = new Client();
     };
+    
     /**
     * constructor parametrizado
-    * @param idCliente identificador
-    * @param nombre nombre del usuario
-    * @param carrera direccion
-    * @param calle direccion
-    * @param tipo administrador o comprador
-    * @param contrasenia una contrase�a para su cuenta
-    * @param imagen imagen o foto que lo representa
+    * @param idClient identificador
+    * @param name nombre del usuario
+    * @param race direccion
+    * @param street direccion
+    * @param typeClient administrador o comprador
+    * @param password una contrase�a para su cuenta
+    * @param image imagen o foto que lo representa
     */
-    public ClientCryptography(int idCliente, String nombre, int carrera, int calle, TypeClientEnum tipo, String contrasenia, byte[] imagen){
+    public ClientCryptography(int idClient, String name, int race, int street, TypeClientEnum typeClient, String password, byte[] image){
         try {
-            clientCrypt = new Client(idCliente, encriptar(nombre), carrera, calle, tipo, encriptar(contrasenia), imagen);
+            clientCrypt = new Client(idClient, encriptar(name), race, street, typeClient, encriptar(password), image);
         } catch (UnsupportedEncodingException ex) {
             Logger.getLogger(ClientCryptography.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
     /**
      * Constructor Parametrizado
-     * @param nombre
-     * @param carrera
-     * @param calle
-     * @param tipo
-     * @param contrasenia
-     * @param imagen 
+     * @param name
+     * @param race
+     * @param street
+     * @param typeClient
+     * @param password
+     * @param image 
      */
-    public ClientCryptography(String nombre, int carrera, int calle, TypeClientEnum tipo, String contrasenia, byte[] imagen){
+    public ClientCryptography(String name, int race, int street, TypeClientEnum typeClient, String password, byte[] image){
         try {
-            clientCrypt = new Client(encriptar(nombre), carrera, calle, tipo, encriptar(contrasenia), imagen);
+            clientCrypt = new Client(encriptar(name), race, street, typeClient, encriptar(password), image);
         } catch (UnsupportedEncodingException ex) {
             Logger.getLogger(ClientCryptography.class.getName()).log(Level.SEVERE, null, ex);
         }
     } 
     /**
      * constructor parametrizado
-     * @param nombre nombre se usuario
-     * @param contrasenia contrase�a
+     * @param name nombre se usuario
+     * @param password contrase�a
      */
-    public ClientCryptography(String nombre, String contrasenia){
+    public ClientCryptography(String name, String password){
         try {
-            clientCrypt = new Client(encriptar(nombre), encriptar(contrasenia));
+            clientCrypt = new Client(encriptar(name), encriptar(password));
         } catch (UnsupportedEncodingException ex) {
             Logger.getLogger(ClientCryptography.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
     @Override
-    public void setNombre(String nombre) {
+    public void setName(String name) {
         try {
-            clientCrypt.setNombre(encriptar(nombre));
+            clientCrypt.setName(encriptar(name));
         } catch (UnsupportedEncodingException ex) {
             System.getLogger(ClientCryptography.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
     
     @Override
-    public String getNombre() {
-        return clientCrypt.getNombre();
+    public String getName() {
+        return clientCrypt.getName();
     }
 
     @Override
-    public void setContrasenia(String contrasenia) {
+    public void setPassword(String password) {
         try {
-            clientCrypt.setContrasenia(encriptar(contrasenia));
+            clientCrypt.setPassword(encriptar(password));
         } catch (UnsupportedEncodingException ex) {
             System.getLogger(ClientCryptography.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
 
     @Override
-    public String getContrasenia() {
-        return clientCrypt.getContrasenia();
+    public String getPassword() {
+        return clientCrypt.getPassword();
     }
 
     @Override
-    public void setTipo(TypeClientEnum tipo) {
-        clientCrypt.setTipo(tipo);
+    public void setTypeClient(TypeClientEnum typeClient) {
+        clientCrypt.setTypeClient(typeClient);
     }
     
     @Override
-    public TypeClientEnum getTipo() {
-        return clientCrypt.getTipo();
+    public TypeClientEnum getTypeClient() {
+        return clientCrypt.getTypeClient();
     }
     
     @Override
-    public void setCarrera(int carrera) {
-        this.clientCrypt.setCarrera(carrera);
+    public void setRace(int race) {
+        this.clientCrypt.setRace(race);
     }
     
     @Override
-    public int getCarrera() {
-        return clientCrypt.getCarrera();
+    public int getRace() {
+        return clientCrypt.getRace();
     }
     
     @Override
-    public void setCalle(int calle) {
-        this.clientCrypt.setCalle(calle);
+    public void setStreet(int street) {
+        this.clientCrypt.setStreet(street);
     }
 
     @Override
-    public int getCalle() {
-        return clientCrypt.getCalle();
+    public int getStreet() {
+        return clientCrypt.getStreet();
     }
         
     @Override
-    public void setImagen(byte[] imagen) {
-        this.clientCrypt.setImagen(imagen);
+    public void setImage(byte[] image) {
+        this.clientCrypt.setImage(image);
     }
     
     @Override
-    public byte[] getImagen() {
-        return clientCrypt.getImagen();
+    public byte[] getImage() {
+        return clientCrypt.getImage();
     }
     
-    private String encriptar(String s) throws UnsupportedEncodingException{
-        return Base64.getEncoder().encodeToString(s.getBytes());
+    private String encriptar(String chain) throws UnsupportedEncodingException{
+        return Base64.getEncoder().encodeToString(chain.getBytes());
     }
 }

@@ -16,7 +16,7 @@ public class ResourceService extends ManageAccessSocket {
     public byte[] getResource(String pathResource) {
         byte[] resource = null;
         Resource resourceRequest = new Resource();
-        resourceRequest.setNombre(pathResource);
+        resourceRequest.setName(pathResource);
         var protocolRequest = new Protocol<Resource>();
         protocolRequest.setAction("GET");
         protocolRequest.setResource("resource");

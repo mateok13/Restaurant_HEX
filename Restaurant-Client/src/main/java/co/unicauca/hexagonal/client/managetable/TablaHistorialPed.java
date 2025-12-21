@@ -54,10 +54,10 @@ public class TablaHistorialPed {
                 var btnVisualizar = new JButton("Visualizar");
                 btnVisualizar.setName("Visualizar");
                 //btnAgregar.setSize(new Dimension (100,50));
-                informacion[x][ID] = historial.get(x).getIdPedido() + "";
-                informacion[x][NOMBRE] = historial.get(x).getEstado().toString() + "";
-                informacion[x][FECHA_CREADO] = historial.get(x).getFechaCreado() + "";
-                informacion[x][FECHA_PAGADO] = historial.get(x).getFechaPagado() + "";
+                informacion[x][ID] = historial.get(x).getIdOrder() + "";
+                informacion[x][NOMBRE] = historial.get(x).getStatusOrder().toString() + "";
+                informacion[x][FECHA_CREADO] = historial.get(x).getDateCreated() + "";
+                informacion[x][FECHA_PAGADO] = historial.get(x).getDatePayed() + "";
                 informacion[x][VISUALIZAR] = btnVisualizar;
             }
         } catch (Exception e) {

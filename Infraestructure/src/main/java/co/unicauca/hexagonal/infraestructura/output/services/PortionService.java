@@ -15,7 +15,7 @@ public class PortionService extends ManageAccessSocket {
 
     public PortionDay savePortionDay(PortionDay portion, int idRestaurant) {
         PortionDay portionDaySaved = null;
-        portion.setRestId(idRestaurant);
+        portion.setIdRestaurant(idRestaurant);
         var protocolRequest = new Protocol<PortionDay>();
         protocolRequest.setAction("POST");
         protocolRequest.setResource("portion");
@@ -30,7 +30,7 @@ public class PortionService extends ManageAccessSocket {
 
     public PortionDay updatePortionDay(PortionDay portion, int idPortionDay) {
         PortionDay portionDayUpdated = null;
-        portion.setRacId(idPortionDay);
+        portion.setIdPortionDay(idPortionDay);
         var protocolRequest = new Protocol<PortionDay>();
         protocolRequest.setAction("PUT");
         protocolRequest.setResource("portion");
@@ -46,7 +46,7 @@ public class PortionService extends ManageAccessSocket {
     public boolean deletePortionDay(int idPortionDay) {
         boolean isDeletePortionDay = false;
         var portion = new PortionDay();
-        portion.setRacId(idPortionDay);
+        portion.setIdPortionDay(idPortionDay);
         var protocolRequest = new Protocol<PortionDay>();
         protocolRequest.setAction("DELETE");
         protocolRequest.setResource("portion");

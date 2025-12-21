@@ -7,32 +7,39 @@ import java.time.LocalDateTime;
  * @author Edynson, Jhonfer, Mateo, Camilo, James
  */
 public class Order {
+    
     /**
      * identificador del padido
      */
-    private int idPedido;
+    private int idOrder;
+    
     /**
      * identificador del cliente
      */
-    private int cliente;
+    private int idClient;
+    
     /**
      * identificador del restaurante
      */
-    private int resId;
+    private int idRestaurant;
+    
     /**
      * estado del pedido
      */
-    private StatusOrderEnum estado;
+    private StatusOrderEnum statusOrder;
+    
     /**
      * fecha de creacion del pedido
      */
-    private LocalDateTime fechaCreado;
+    private LocalDateTime dateCreated;
+    
     /**
      * fecha de pado del pedido
      */
-    private LocalDateTime fechaPagado;
+    private LocalDateTime datePayed;
     
     private String typeOrder;
+    
     /**
      * constructor por defecto
      */
@@ -40,97 +47,99 @@ public class Order {
     
     /**
      * constructor parametrizado pedido
-     * @param idPedido identificador del pedido
-     * @param cliente identificador del cliente
-     * @param resId identificador del restaurante
-     * @param estado estado del pedido
-     * @param fechaCreado fecha de cracion
-     * @param fechaPagado fecha de pago
+     * @param idOrder identificador del pedido
+     * @param idClient identificador del cliente
+     * @param idRestaurant identificador del restaurante
+     * @param statusOrder estado del pedido
+     * @param dateCreated fecha de cracion
+     * @param datePayed fecha de pago
      */
-    public Order(int idPedido, int cliente, int resId, StatusOrderEnum estado, LocalDateTime fechaCreado, LocalDateTime fechaPagado) {
-        this.idPedido = idPedido;
-        this.cliente = cliente;
-        this.resId = resId;
-        this.estado = estado;
-        this.fechaCreado = fechaCreado;
-        this.fechaPagado = fechaPagado;
+    public Order(int idOrder, int idClient, int idRestaurant, StatusOrderEnum statusOrder, LocalDateTime dateCreated, LocalDateTime datePayed) {
+        this.idOrder = idOrder;
+        this.idClient = idClient;
+        this.idRestaurant = idRestaurant;
+        this.statusOrder = statusOrder;
+        this.dateCreated = dateCreated;
+        this.datePayed = datePayed;
         this.typeOrder = null;
     }
+    
     /**
      * constructor parametrizado para cliente y restaurante
-     * @param idCliente identificador del cliente
-     * @param resId identificador del restaurante
+     * @param idClient identificador del cliente
+     * @param idRestaurant identificador del restaurante
      */
-    public Order(int idCliente, int resId) {
-        this.cliente = idCliente;
-        this.resId = resId;
-        this.fechaCreado = null;
-        this.fechaPagado = null;
+    public Order(int idClient, int idRestaurant) {
+        this.idClient = idClient;
+        this.idRestaurant = idRestaurant;
+        this.dateCreated = null;
+        this.datePayed = null;
     }
+    
     /**
      * Constructor Parametrizado
-     * @param idPedido
-     * @param cliente
-     * @param resId 
+     * @param idOrder
+     * @param idClient
+     * @param idRestaurant 
      */
-    public Order(int idPedido, int cliente, int resId) {
-        this.idPedido = idPedido;
-        this.cliente = cliente;
-        this.resId = resId;
-        this.fechaCreado = null;
-        this.fechaPagado = null;
+    public Order(int idOrder, int idClient, int idRestaurant) {
+        this.idOrder = idOrder;
+        this.idClient = idClient;
+        this.idRestaurant = idRestaurant;
+        this.dateCreated = null;
+        this.datePayed = null;
     }
 
     /**
      * Getter y setter
      * @return 
      */
-    public int getIdPedido() {
-        return idPedido;
+    public int getIdOrder() {
+        return idOrder;
     }
 
-    public void setIdPedido(int idPedido) {
-        this.idPedido = idPedido;
+    public void setIdOrder(int idOrder) {
+        this.idOrder = idOrder;
     }
 
-    public int getCliente() {
-        return cliente;
+    public int getIdClient() {
+        return idClient;
     }
 
-    public void setCliente(int cliente) {
-        this.cliente = cliente;
+    public void setIdClient(int idClient) {
+        this.idClient = idClient;
     }
 
-    public int getResId() {
-        return resId;
+    public int getIdRestaurant() {
+        return idRestaurant;
     }
 
-    public void setResId(int resId) {
-        this.resId = resId;
+    public void setIdRestaurant(int idRestaurant) {
+        this.idRestaurant = idRestaurant;
     }
 
-    public StatusOrderEnum getEstado() {
-        return estado;
+    public StatusOrderEnum getStatusOrder() {
+        return statusOrder;
     }
 
-    public void setEstado(StatusOrderEnum estado) {
-        this.estado = estado;
+    public void setStatusOrder(StatusOrderEnum statusOrder) {
+        this.statusOrder = statusOrder;
     }
 
-    public LocalDateTime getFechaCreado() {
-        return fechaCreado;
+    public LocalDateTime getDateCreated() {
+        return dateCreated;
     }
 
-    public void setFechaCreado(LocalDateTime fechaCreado) {
-        this.fechaCreado = fechaCreado;
+    public void setDateCreated(LocalDateTime dateCreated) {
+        this.dateCreated = dateCreated;
     }
 
-    public LocalDateTime getFechaPagado() {
-        return fechaPagado;
+    public LocalDateTime getDatePayed() {
+        return datePayed;
     }
 
-    public void setFechaPagado(LocalDateTime fechaPagado) {
-        this.fechaPagado = fechaPagado;
+    public void setDatePayed(LocalDateTime datePayed) {
+        this.datePayed = datePayed;
     }  
     
     public String getTypeOrder() {
