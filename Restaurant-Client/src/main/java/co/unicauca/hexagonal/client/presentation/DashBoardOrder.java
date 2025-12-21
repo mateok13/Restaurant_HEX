@@ -14,6 +14,7 @@ import co.unicauca.hexagonal.domain.models.MenuDay;
 import co.unicauca.hexagonal.domain.models.MenuSpecial;
 import co.unicauca.hexagonal.domain.models.Order;
 import co.unicauca.hexagonal.domain.models.PortionOrder;
+import co.unicauca.hexagonal.domain.models.StatusOrderEnum;
 import co.unicauca.hexagonal.infraestructura.output.services.CartService;
 import co.unicauca.hexagonal.infraestructura.output.services.MenuService;
 import co.unicauca.hexagonal.infraestructura.output.services.OrderService;
@@ -399,6 +400,11 @@ public class DashBoardOrder extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void tblRacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRacionesMouseClicked
+        if (this.orderCurrent.getStatusOrder() == StatusOrderEnum.PAGADO) {
+            this.manageResultIntPort.returnResultErrorGeneric("ACTION NOT PERMITED", "No se puede modificar el pedido porque ya esta pagado");
+            return;
+        }
+        
         var column = this.tblRaciones.getColumnModel().getColumnIndexAtX(evt.getX());
         var row = evt.getY() / this.tblRaciones.getRowHeight();
         
@@ -439,8 +445,13 @@ public class DashBoardOrder extends JFrame {
     }//GEN-LAST:event_tblRacionesMouseClicked
 
     private void tblPlatosEspecialesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblPlatosEspecialesMouseClicked
+        if (this.orderCurrent.getStatusOrder() == StatusOrderEnum.PAGADO) {
+            this.manageResultIntPort.returnResultErrorGeneric("ACTION NOT PERMITED", "No se puede modificar el pedido porque ya esta pagado");
+            return;
+        }
+        
         var column = this.tblPlatosEspeciales.getColumnModel().getColumnIndexAtX(evt.getX());
-        var row = evt.getY() / this.tblRaciones.getRowHeight();
+        var row = evt.getY() / this.tblPlatosEspeciales.getRowHeight();
         
         if (
             row >= this.tblPlatosEspeciales.getRowCount() 
@@ -495,6 +506,11 @@ public class DashBoardOrder extends JFrame {
     }//GEN-LAST:event_btnConfirmarPedidoActionPerformed
 
     private void tblCarritoRacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblCarritoRacionesMouseClicked
+        if (this.orderCurrent.getStatusOrder() == StatusOrderEnum.PAGADO) {
+            this.manageResultIntPort.returnResultErrorGeneric("ACTION NOT PERMITED", "No se puede modificar el pedido porque ya esta pagado");
+            return;
+        }
+        
         var column = this.tblCarritoRaciones.getColumnModel().getColumnIndexAtX(evt.getX());
         var row = evt.getY() / this.tblCarritoRaciones.getRowHeight();
         
@@ -521,9 +537,9 @@ public class DashBoardOrder extends JFrame {
         PortionOrder portionOrderResponse = null;
         boolean isDeletPortionOrder = false;
         
-        if (buttonCurrent.getName().equals("Aumentar") || buttonCurrent.getName().equals("Disminuir")) {
+        if ((buttonCurrent.getName().equals("Aumentar") || buttonCurrent.getName().equals("Disminuir")) && portionOrderRequest.getQuantity() >= 1) {
             portionOrderResponse = this.orderService.updatePortionOrder(portionOrderRequest, portionDayCartShop.getIdCartShop());
-        } else if (buttonCurrent.getName().equals("Eliminar")) {
+        } else if (buttonCurrent.getName().equals("Eliminar") || portionOrderRequest.getQuantity() < 1) {
             isDeletPortionOrder = this.orderService.deletePortionOrder(portionDayCartShop.getIdCartShop());
         }
         
@@ -536,6 +552,11 @@ public class DashBoardOrder extends JFrame {
     }//GEN-LAST:event_tblCarritoRacionesMouseClicked
 
     private void tblCarritoPlatosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblCarritoPlatosMouseClicked
+        if (this.orderCurrent.getStatusOrder() == StatusOrderEnum.PAGADO) {
+            this.manageResultIntPort.returnResultErrorGeneric("ACTION NOT PERMITED", "No se puede modificar el pedido porque ya esta pagado");
+            return;
+        }
+        
         var column = this.tblCarritoPlatos.getColumnModel().getColumnIndexAtX(evt.getX());
         var row = evt.getY() / this.tblCarritoPlatos.getRowHeight();
         
@@ -562,9 +583,9 @@ public class DashBoardOrder extends JFrame {
         DishSpecialOrder dishSpecialOrderResponse = null;
         boolean isDeleteDishSpecialOrder = false;
         
-        if (buttonCurrent.getName().equals("Aumentar") || buttonCurrent.getName().equals("Disminuir")) {
+        if ((buttonCurrent.getName().equals("Aumentar") || buttonCurrent.getName().equals("Disminuir")) && dishSpecialOrderRequest.getQuantity() >= 1) {
             dishSpecialOrderResponse = this.orderService.updateDishSpecialOrder(dishSpecialOrderRequest, dishSpecialCartShop.getIdCartShop());
-        } else if (buttonCurrent.getName().equals("Eliminar")) {
+        } else if (buttonCurrent.getName().equals("Eliminar") || dishSpecialOrderRequest.getQuantity() < 1) {
             isDeleteDishSpecialOrder = this.orderService.deleteDishSpecialOrder(dishSpecialCartShop.getIdCartShop());
         }
         

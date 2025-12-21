@@ -195,6 +195,12 @@ public class ConfirmOrder extends JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCancelarPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarPedidoActionPerformed
+        if (this.orderCurrent.getStatusOrder() == StatusOrderEnum.PAGADO) {
+            this.manageResultIntPort.returnResultErrorGeneric("ACTION NOT PERMITED", "No se puede cancelar el pedido porque ya esta pagado");
+            this.dispose();
+            return;
+        }
+        
         var orderUpdated = this.orderService.updateOrder(this.orderCurrent, this.orderCurrent.getIdOrder(), StatusOrderEnum.CANCELADO);
         if (orderUpdated == null) {
             this.manageResultIntPort.returnResultErrorGeneric("Error", "No se pudo cancelar el pedido, revisa nuevamente");
@@ -205,6 +211,12 @@ public class ConfirmOrder extends JFrame {
     }//GEN-LAST:event_btnCancelarPedidoActionPerformed
 
     private void btnPagarPedidoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPagarPedidoActionPerformed
+        if (this.orderCurrent.getStatusOrder() == StatusOrderEnum.PAGADO) {
+            this.manageResultIntPort.returnResultErrorGeneric("ACTION NOT PERMITED", "No se puede pagar el pedido porque ya esta pagado");
+            this.dispose();
+            return;
+        }
+        
         var orderUpdated = this.orderService.updateOrder(this.orderCurrent, this.orderCurrent.getIdOrder(), StatusOrderEnum.PAGADO);
         if (orderUpdated == null) {
             this.manageResultIntPort.returnResultErrorGeneric("Error", "No se pudo pagar el pedido, revisa nuevamente");
