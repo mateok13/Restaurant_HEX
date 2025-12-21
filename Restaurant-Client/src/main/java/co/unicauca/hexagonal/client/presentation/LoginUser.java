@@ -221,6 +221,9 @@ public class LoginUser extends JFrame {
 
             @Override
             public void windowClosing(WindowEvent e) {
+                if (e.getWindow() instanceof RegisterUser)
+                    return;
+                            
                 int option = manageResultIntPort.showMessageSuccesWithResponseAction("Confirm Exit", "Are you sure you want to exit?");
                 if (option == JOptionPane.YES_OPTION) {
                     e.getWindow().dispose();
