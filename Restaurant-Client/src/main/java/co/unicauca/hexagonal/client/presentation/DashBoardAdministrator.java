@@ -612,6 +612,11 @@ public class DashBoardAdministrator extends JFrame {
         this.cbxRestaurante.hidePopup();
         this.daySelected = this.cbxDia.getSelectedItem().toString();
         this.setRestaurantCurrent();
+        this.menuDishSpecialCurrent = this.dishSpecialService.getMenuSpecialByRestaurant(this.restaurantCurrent.getIdRestaurant());
+        this.menuDishSpecialCurrent = this.menuDishSpecialCurrent == null 
+                || this.menuDishSpecialCurrent.getIdMenuDishSpecial() != this.restaurantCurrent.getIdRestaurant()
+                ? new DishSpecial(0, this.restaurantCurrent.getIdRestaurant(), "", "", 0, null)
+                : this.menuDishSpecialCurrent;
     }//GEN-LAST:event_cbxRestauranteActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
