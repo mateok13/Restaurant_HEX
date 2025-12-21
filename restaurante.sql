@@ -91,7 +91,7 @@ INSERT INTO `menudia` (`MEND_ID`, `RES_ID`, `MEND_DIASEM`) VALUES
 (6, 4, 'SABADO'),
 (7, 1, 'DOMINGO'),
 (7, 2, 'DOMINGO'),
-(7, 3, 'DOMINGO');
+(7, 3, 'DOMINGO'),
 (7, 4, 'DOMINGO');
 
 -- --------------------------------------------------------
@@ -112,7 +112,7 @@ CREATE TABLE `menuespecial` (
 INSERT INTO `menuespecial` (`MENE_ID`, `RES_ID`) VALUES
 (1, 1),
 (2, 2),
-(3, 3);
+(3, 3),
 (4, 4);
 
 -- --------------------------------------------------------
