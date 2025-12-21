@@ -516,7 +516,7 @@ public class DashBoardOrder extends JFrame {
         var buttonCurrent = (JButton) valueCell;
         
         var portionOrderRequest = new PortionOrder();
-        portionOrderRequest.setQuantity(portionDayCartShop.getQuantity());
+        portionOrderRequest.setQuantity(portionDayCartShop.getQuantity() + (buttonCurrent.getName().equals("Aumentar") ? 1 : -1 ));
         
         PortionOrder portionOrderResponse = null;
         boolean isDeletPortionOrder = false;
@@ -557,7 +557,7 @@ public class DashBoardOrder extends JFrame {
         var buttonCurrent = (JButton) valueCell;
         
         var dishSpecialOrderRequest = new DishSpecialOrder();
-        dishSpecialOrderRequest.setQuantity(dishSpecialCartShop.getQuantity());
+        dishSpecialOrderRequest.setQuantity(dishSpecialCartShop.getQuantity() + (buttonCurrent.getName().equals("Aumentar") ? 1 : -1 ));
         
         DishSpecialOrder dishSpecialOrderResponse = null;
         boolean isDeleteDishSpecialOrder = false;
