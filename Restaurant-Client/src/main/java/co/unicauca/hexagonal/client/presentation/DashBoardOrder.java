@@ -2,12 +2,10 @@ package co.unicauca.hexagonal.client.presentation;
 
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.client.access.Factory;
-import co.unicauca.hexagonal.client.managetable.TablaCarritoEspeciales;
-import co.unicauca.hexagonal.client.managetable.TablaCarritoEspecialesCf;
-import co.unicauca.hexagonal.client.managetable.TablaCarritoRacion;
-import co.unicauca.hexagonal.client.managetable.TablaCarritoRacionCf;
-import co.unicauca.hexagonal.client.managetable.TablaEspecialesHaP;
-import co.unicauca.hexagonal.client.managetable.TablaRacionesHaP;
+import co.unicauca.hexagonal.client.managetable.TableCartShop;
+import co.unicauca.hexagonal.client.managetable.TableCartShopConfirm;
+import co.unicauca.hexagonal.client.managetable.TableDishSpecialMakeOrder;
+import co.unicauca.hexagonal.client.managetable.TablePortionDayMakeOrder;
 import co.unicauca.hexagonal.domain.models.CartShop;
 import co.unicauca.hexagonal.domain.models.Client;
 import co.unicauca.hexagonal.domain.models.DayOfWeekEnum;
@@ -52,12 +50,12 @@ public class DashBoardOrder extends JFrame {
     private List<CartShop> listPortionDayChoose;
     private List<CartShop> listDishSpecialChoose;
     
-    private TablaRacionesHaP tablePortionDayChoose;
-    private TablaEspecialesHaP tableDishSpecialChoose;
-    private TablaCarritoRacion tablePortionDayCartShop;
-    private TablaCarritoEspeciales tableDishSpecialCartShop;
-    private TablaCarritoRacionCf tablePortionDayCartShopConfirmed;
-    private TablaCarritoEspecialesCf tableDishSpecialCartShopConfirmed;
+    private TablePortionDayMakeOrder tablePortionDayChoose;
+    private TableDishSpecialMakeOrder tableDishSpecialChoose;
+    private TableCartShop tablePortionDayCartShop;
+    private TableCartShop tableDishSpecialCartShop;
+    private TableCartShopConfirm tablePortionDayCartShopConfirmed;
+    private TableCartShopConfirm tableDishSpecialCartShopConfirmed;
     
     private Map<Integer, DayOfWeekEnum> dayOfWeekMapper = Map.of(
             1, DayOfWeekEnum.LUNES,
@@ -86,12 +84,12 @@ public class DashBoardOrder extends JFrame {
         this.listPortionDayChoose = new ArrayList<>();
         this.listDishSpecialChoose = new ArrayList<>();
         
-        this.tablePortionDayChoose = new TablaRacionesHaP();
-        this.tableDishSpecialChoose = new TablaEspecialesHaP();
-        this.tablePortionDayCartShop = new TablaCarritoRacion();
-        this.tableDishSpecialCartShop = new TablaCarritoEspeciales();
-        this.tablePortionDayCartShopConfirmed = new TablaCarritoRacionCf();
-        this.tableDishSpecialCartShopConfirmed = new TablaCarritoEspecialesCf();
+        this.tablePortionDayChoose = new TablePortionDayMakeOrder();
+        this.tableDishSpecialChoose = new TableDishSpecialMakeOrder();
+        this.tablePortionDayCartShop = new TableCartShop();
+        this.tableDishSpecialCartShop = new TableCartShop();
+        this.tablePortionDayCartShopConfirmed = new TableCartShopConfirm();
+        this.tableDishSpecialCartShopConfirmed = new TableCartShopConfirm();
         
         this.generateTableByType("all");
     }
@@ -584,21 +582,21 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaCarritoEspecialesCf() throws Exception {
         this.serviceListarCarritoEspeciales();
-        this.tableDishSpecialCartShopConfirmed.ver_tabla(this.tblCarritoPlatosCf, this.listDishSpecialChoose == null 
+        this.tableDishSpecialCartShopConfirmed.buildTable(this.tblCarritoPlatosCf, this.listDishSpecialChoose == null 
                 ? new ArrayList<>() 
                 : this.listDishSpecialChoose);
     }
     
     public void crearTablaCarritoRacionesCf() throws Exception {
         this.serviceListarCarritoRaciones();
-        this.tablePortionDayCartShopConfirmed.ver_tabla(this.tblCarritoRacionesCf, this.listPortionDayChoose == null 
+        this.tablePortionDayCartShopConfirmed.buildTable(this.tblCarritoRacionesCf, this.listPortionDayChoose == null 
                 ? new ArrayList<>() 
                 : this.listPortionDayChoose);
     }
     
     public void crearTablaCarritoEspeciales() throws Exception {
         this.serviceListarCarritoEspeciales();
-        this.tableDishSpecialCartShop.ver_tabla(this.tblCarritoPlatos, this.listDishSpecialChoose == null 
+        this.tableDishSpecialCartShop.buildTable(this.tblCarritoPlatos, this.listDishSpecialChoose == null 
                 ? new ArrayList<>()
                 : this.listDishSpecialChoose);
     }
@@ -612,7 +610,7 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaCarritoRaciones() throws Exception {
         this.serviceListarCarritoRaciones();
-        this.tablePortionDayCartShop.ver_tabla(this.tblCarritoRaciones, this.listPortionDayChoose == null 
+        this.tablePortionDayCartShop.buildTable(this.tblCarritoRaciones, this.listPortionDayChoose == null 
                 ? new ArrayList<>() 
                 : this.listPortionDayChoose);
     }
@@ -626,9 +624,12 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaRaciones() throws Exception {
         this.serviceListarRaciones();
-        this.tablePortionDayChoose.ver_tabla(this.tblRaciones, this.listPortionsDay == null 
+        this.tablePortionDayChoose.buildTable(this.tblRaciones, this.listPortionsDay == null 
                 ? new ArrayList<>() 
-                : this.listPortionsDay);
+                : this.listPortionsDay
+                        .stream()
+                        .map(menuDay -> menuDay.getPortions().getFirst())
+                        .toList());
     }
     
     private void serviceListarRaciones() throws Exception {
@@ -638,9 +639,12 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaEspeciales() throws Exception {
         this.serviceListarEspeciales();
-        this.tableDishSpecialChoose.ver_tabla(this.tblPlatosEspeciales, this.listDishSpecials == null 
+        this.tableDishSpecialChoose.buildTable(this.tblPlatosEspeciales, this.listDishSpecials == null 
                 ? new ArrayList<>() 
-                : this.listDishSpecials);
+                : this.listDishSpecials
+                        .stream()
+                        .map(menuSpecial -> menuSpecial.getDishSpecials().getFirst())
+                        .toList());
     }
     
     private void serviceListarEspeciales() throws Exception {

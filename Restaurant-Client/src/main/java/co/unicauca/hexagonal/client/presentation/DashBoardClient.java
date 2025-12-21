@@ -2,8 +2,8 @@ package co.unicauca.hexagonal.client.presentation;
 
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.client.access.Factory;
-import co.unicauca.hexagonal.client.managetable.TablaHistorialPed;
-import co.unicauca.hexagonal.client.managetable.TableRestaurantesHaPed;
+import co.unicauca.hexagonal.client.managetable.TableHistoryOrder;
+import co.unicauca.hexagonal.client.managetable.TableRestaurantMakeOrder;
 import co.unicauca.hexagonal.domain.models.Client;
 import co.unicauca.hexagonal.domain.models.Order;
 import co.unicauca.hexagonal.domain.models.Restaurant;
@@ -41,8 +41,8 @@ public class DashBoardClient extends JFrame {
     private List<Order> listOrderHistory;
     private String typeRestaurantSelected;
     private String statusOrderSelected;
-    private TablaHistorialPed tableHistoryOrder;
-    private TableRestaurantesHaPed tableRestaurantOrder;
+    private TableHistoryOrder tableHistoryOrder;
+    private TableRestaurantMakeOrder tableRestaurantOrder;
     private Map<String, String> dictionaryRestaurants = Map.of(
             "All", "all",
             "Mexicano", "mx",
@@ -63,8 +63,8 @@ public class DashBoardClient extends JFrame {
         this.listRestaurants = new ArrayList<>();
         this.listOrderHistory = new ArrayList<>();
         
-        this.tableHistoryOrder = new TablaHistorialPed();
-        this.tableRestaurantOrder = new TableRestaurantesHaPed();
+        this.tableHistoryOrder = new TableHistoryOrder();
+        this.tableRestaurantOrder = new TableRestaurantMakeOrder();
         
         //INICIANDO COMPONENENTES
         this.pack();
@@ -360,14 +360,14 @@ public class DashBoardClient extends JFrame {
     
     public void crearTablaHistoria() throws Exception {
         this.serviceListOrderHistory();
-        this.tableHistoryOrder.ver_tabla(this.tblPedidosEstado, this.listOrderHistory == null 
+        this.tableHistoryOrder.buildTable(this.tblPedidosEstado, this.listOrderHistory == null 
                 ? new ArrayList<>()
                 : this.listOrderHistory);
     }
     
     public void crearTablaRestaurantes() throws Exception {
         this.serviceListRestaurants();
-        this.tableRestaurantOrder.ver_tabla(this.tblRestaurantes, this.listRestaurants == null 
+        this.tableRestaurantOrder.buildTable(this.tblRestaurantes, this.listRestaurants == null 
                 ? new ArrayList<>() 
                 : this.listRestaurants);
     }

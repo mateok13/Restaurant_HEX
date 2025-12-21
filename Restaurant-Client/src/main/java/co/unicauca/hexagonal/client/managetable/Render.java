@@ -28,11 +28,10 @@ public class Render extends DefaultTableCellRenderer{
             }
             return btn;
         }
+        
         if (value instanceof JCheckBox) {
-            var ch = (JCheckBox) value;
-            return ch;
+            return (JCheckBox) value;
         }
-        return super.getTableCellRendererComponent(table, value, isSelected,
-                hasFocus, row, column); //To change body of generated methods, choose Tools | Templates.
+        return super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column); //To change body of generated methods, choose Tools | Templates.
     }  
 }

@@ -2,9 +2,9 @@ package co.unicauca.hexagonal.client.presentation;
 
 import co.unicauca.hexagonal.application.output.ManageResultIntPort;
 import co.unicauca.hexagonal.client.access.Factory;
-import co.unicauca.hexagonal.client.managetable.TablaEspeciales;
-import co.unicauca.hexagonal.client.managetable.TablaPedidos;
-import co.unicauca.hexagonal.client.managetable.TablaRaciones;
+import co.unicauca.hexagonal.client.managetable.TableDishSpecial;
+import co.unicauca.hexagonal.client.managetable.TableOrder;
+import co.unicauca.hexagonal.client.managetable.TablePortionDay;
 import co.unicauca.hexagonal.domain.models.Client;
 import co.unicauca.hexagonal.domain.models.DayOfWeekEnum;
 import co.unicauca.hexagonal.domain.models.DishSpecial;
@@ -51,9 +51,9 @@ public class DashBoardAdministrator extends JFrame {
     private Client clientCurrent;
     private Restaurant restaurantCurrent;
     private DishSpecial menuDishSpecialCurrent;
-    private TablaRaciones tablePortions;
-    private TablaEspeciales tableSpecials;
-    private TablaPedidos tableOrders;
+    private TablePortionDay tablePortions;
+    private TableDishSpecial tableSpecials;
+    private TableOrder tableOrders;
     private String daySelected;
     private String restaurantSelected;
     
@@ -74,9 +74,9 @@ public class DashBoardAdministrator extends JFrame {
         this.listPortions = new ArrayList<MenuDay>();
         this.listDishSpecials = new ArrayList<MenuSpecial>();
         this.listOrders = new ArrayList<Order>();
-        this.tablePortions = new TablaRaciones();
-        this.tableSpecials = new TablaEspeciales();
-        this.tableOrders = new TablaPedidos();
+        this.tablePortions = new TablePortionDay();
+        this.tableSpecials = new TableDishSpecial();
+        this.tableOrders = new TableOrder();
         
         this.definedStyleComponents();
         
@@ -648,23 +648,29 @@ public class DashBoardAdministrator extends JFrame {
 
     public void crearTablaRaciones() throws Exception {
         this.serviceListarRaciones();
-        this.tablePortions.ver_tabla(this.tblRaciones, this.listPortions == null 
+        this.tablePortions.buildTable(this.tblRaciones, this.listPortions == null 
                 || this.listPortions.isEmpty() 
                     ? new ArrayList<>() 
-                    : this.listPortions);
+                    : this.listPortions
+                            .stream()
+                            .map(menuDay -> menuDay.getPortions().getFirst())
+                            .toList());
     }
 
     public void crearTablaEspeciales() throws Exception {
         this.serviceListarEspeciales();
-        this.tableSpecials.ver_tabla(this.tblEspeciales, this.listDishSpecials == null 
+        this.tableSpecials.buildTable(this.tblEspeciales, this.listDishSpecials == null 
                 || this.listDishSpecials.isEmpty() 
                     ? new ArrayList<>()
-                    : this.listDishSpecials);
+                    : this.listDishSpecials
+                            .stream()
+                            .map(menuSpecial -> menuSpecial.getDishSpecials().getFirst())
+                            .toList());
     }
     
     private void crearTablaPedidos() throws Exception {
         this.serviceListOrders();
-        this.tableOrders.ver_tabla(this.tblPedidos, this.listOrders == null
+        this.tableOrders.buildTable(this.tblPedidos, this.listOrders == null
                 || this.listOrders.isEmpty()
                     ? new ArrayList<>()
                     : this.listOrders);
