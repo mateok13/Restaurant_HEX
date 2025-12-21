@@ -431,7 +431,7 @@ public class DashBoardOrder extends JFrame {
         
         var portionOrderSaved = this.orderService.savePortionOrder(new PortionOrder(this.orderCurrent.getIdOrder(), portionCurrent.getIdPortionDay(), 1));
         if (portionOrderSaved == null) {
-            this.manageResultIntPort.showMessageSuccesWithResponseAction("ERROR", "No se pudo agregar la racion al pedido");
+            this.manageResultIntPort.returnResultErrorGeneric("ERROR", "No se pudo agregar la racion al pedido");
             return;
         }
 
@@ -476,7 +476,7 @@ public class DashBoardOrder extends JFrame {
         ));
         
         if (dishSpecialSaved == null) {
-            this.manageResultIntPort.showMessageSuccesWithResponseAction("ERROR", "No se pudo agregar el plato especial al pedido");
+            this.manageResultIntPort.returnResultErrorGeneric("ERROR", "No se pudo agregar el plato especial al pedido");
             return;
         }
         

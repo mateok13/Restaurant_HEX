@@ -19,7 +19,7 @@ public class TableDishSpecial extends TableGenericBuilder<DishSpecial> {
 
     @Override
     protected List<String> getColumnNames() {
-        return Arrays.asList("ID", "NAME", "DESCRIPTION", "PRICE", " ");
+        return Arrays.asList("ID", "NAME", "DESCRIPTION", "PRICE", " ", " ");
     }
 
     @Override

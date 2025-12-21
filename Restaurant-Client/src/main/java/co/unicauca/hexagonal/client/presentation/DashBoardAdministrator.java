@@ -505,14 +505,14 @@ public class DashBoardAdministrator extends JFrame {
         var buttonCurrent = ((JButton)valueCell);
         buttonCurrent.doClick();
         
-         if (buttonCurrent.getName().equals("modificar")) {
+         if (buttonCurrent.getName().equals("Modificar")) {
             this.setVisible(false);
             var updatePortionFrame = new UpdatePortionDay(portionDayCurrent, this.clientCurrent);
             updatePortionFrame.addWindowListener(this.getWindowCloseEventByType("portion"));
             return;
         }
           
-        if (buttonCurrent.getName().equals("eliminar")) {
+        if (buttonCurrent.getName().equals("Eliminar")) {
             var confirmDialog = this.manageResultIntPort.showMessageSuccesWithResponseAction("Eliminar Registro", "¿Esta seguro que quiere "
                     + "eliminar la racion " + portionDayCurrent.getName() + "?");
             if (confirmDialog == JOptionPane.NO_OPTION) {
@@ -562,14 +562,14 @@ public class DashBoardAdministrator extends JFrame {
         var buttonCurrent = ((JButton)valueCell);
         buttonCurrent.doClick();
         
-        if (buttonCurrent.getName().equals("modificar")) {
+        if (buttonCurrent.getName().equals("Modificar")) {
             this.setVisible(false);
             var updateSpecialFrame = new UpdateDishSpecial(dishSpecialCurrent, this.clientCurrent);
             updateSpecialFrame.addWindowListener(this.getWindowCloseEventByType("dishSpecial"));
             return;
         }
         
-        if (buttonCurrent.getName().equals("eliminar")) {
+        if (buttonCurrent.getName().equals("Eliminar")) {
             var confirmDialog = this.manageResultIntPort.showMessageSuccesWithResponseAction("Eliminar Registro", "¿Esta seguro que quiere "
                     + "eliminar el plato " + dishSpecialCurrent.getName() + "?");
             if (confirmDialog == JOptionPane.NO_OPTION) {
