@@ -84,7 +84,7 @@ public class RestaurantRepository implements IRestaurantRepository {
     public Restaurant saveRestaurant(Restaurant restaurant) {
         Restaurant restaurantSaved = null;
         try (Connection conn = MysqlConnectionPool.startConnection()) {
-            String sql = "INSERT INTO restaurante (res_id, res_codigo, res_nombre, res_foto, res_carrera, res_calle) "
+            String sql = "INSERT INTO restaurante (cli_id, res_codigo, res_nombre, res_foto, res_carrera, res_calle) "
                     + "VALUES (?, ?, ?, ?, ?, ?)";
             var pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, restaurant.getIdClient());
