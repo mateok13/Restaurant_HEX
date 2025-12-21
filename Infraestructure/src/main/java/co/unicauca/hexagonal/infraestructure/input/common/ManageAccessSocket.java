@@ -43,7 +43,6 @@ public class ManageAccessSocket {
             System.out.println("Error en procesar la conexion " + ex.getMessage());
         } catch (Exception ex) {
             System.out.println(ex.getMessage());
-            return null;
         }
 
         return jsonResponse;
