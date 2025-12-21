@@ -14,6 +14,7 @@ import javax.swing.table.DefaultTableModel;
 public class TablaCarritoEspecialesCf {
  
     public void ver_tabla(JTable tabla, List<CartShop> carritoE) {
+        tabla.removeAll();
         tabla.setDefaultRenderer(Object.class, new Render());
         //lista de titulos
         var titulosList = new ArrayList<String>();

@@ -15,6 +15,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class TablaRacionesPed {
     public void ver_tabla(JTable tabla, List<PortionDay> raciones) {
+        tabla.removeAll();
         tabla.setDefaultRenderer(Object.class, new Render());
         //lista de titulos
         var titulosList = new ArrayList<String>();
