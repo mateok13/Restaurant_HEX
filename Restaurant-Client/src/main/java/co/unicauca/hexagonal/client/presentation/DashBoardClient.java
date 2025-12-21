@@ -360,12 +360,16 @@ public class DashBoardClient extends JFrame {
     
     public void crearTablaHistoria() throws Exception {
         this.serviceListOrderHistory();
-        this.tableHistoryOrder.ver_tabla(this.tblPedidosEstado, this.listOrderHistory);
+        this.tableHistoryOrder.ver_tabla(this.tblPedidosEstado, this.listOrderHistory == null 
+                ? new ArrayList<>()
+                : this.listOrderHistory);
     }
     
     public void crearTablaRestaurantes() throws Exception {
         this.serviceListRestaurants();
-        this.tableRestaurantOrder.ver_tabla(this.tblRestaurantes, this.listRestaurants);
+        this.tableRestaurantOrder.ver_tabla(this.tblRestaurantes, this.listRestaurants == null 
+                ? new ArrayList<>() 
+                : this.listRestaurants);
     }
     
     private void serviceListRestaurants() throws Exception {

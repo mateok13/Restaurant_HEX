@@ -583,17 +583,23 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaCarritoEspecialesCf() throws Exception {
         this.serviceListarCarritoEspeciales();
-        this.tableDishSpecialCartShopConfirmed.ver_tabla(this.tblCarritoPlatosCf, this.listDishSpecialChoose);
+        this.tableDishSpecialCartShopConfirmed.ver_tabla(this.tblCarritoPlatosCf, this.listDishSpecialChoose == null 
+                ? new ArrayList<>() 
+                : this.listDishSpecialChoose);
     }
     
     public void crearTablaCarritoRacionesCf() throws Exception {
         this.serviceListarCarritoRaciones();
-        this.tablePortionDayCartShopConfirmed.ver_tabla(this.tblCarritoRacionesCf, this.listPortionDayChoose);
+        this.tablePortionDayCartShopConfirmed.ver_tabla(this.tblCarritoRacionesCf, this.listPortionDayChoose == null 
+                ? new ArrayList<>() 
+                : this.listPortionDayChoose);
     }
     
     public void crearTablaCarritoEspeciales() throws Exception {
         this.serviceListarCarritoEspeciales();
-        this.tableDishSpecialCartShop.ver_tabla(this.tblCarritoPlatos, this.listDishSpecialChoose);
+        this.tableDishSpecialCartShop.ver_tabla(this.tblCarritoPlatos, this.listDishSpecialChoose == null 
+                ? new ArrayList<>()
+                : this.listDishSpecialChoose);
     }
     
     private void serviceListarCarritoEspeciales() throws Exception {
@@ -617,7 +623,9 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaRaciones() throws Exception {
         this.serviceListarRaciones();
-        this.tablePortionDayChoose.ver_tabla(this.tblRaciones, this.listPortionsDay);
+        this.tablePortionDayChoose.ver_tabla(this.tblRaciones, this.listPortionsDay == null 
+                ? new ArrayList<>() 
+                : this.listPortionsDay);
     }
     
     private void serviceListarRaciones() throws Exception {
@@ -627,7 +635,9 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaEspeciales() throws Exception {
         this.serviceListarEspeciales();
-        this.tableDishSpecialChoose.ver_tabla(this.tblPlatosEspeciales, this.listDishSpecials);
+        this.tableDishSpecialChoose.ver_tabla(this.tblPlatosEspeciales, this.listDishSpecials == null 
+                ? new ArrayList<>() 
+                : this.listDishSpecials);
     }
     
     private void serviceListarEspeciales() throws Exception {
