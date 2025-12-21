@@ -612,7 +612,9 @@ public class DashBoardOrder extends JFrame {
     
     public void crearTablaCarritoRaciones() throws Exception {
         this.serviceListarCarritoRaciones();
-        this.tablePortionDayCartShop.ver_tabla(this.tblCarritoRaciones, this.listPortionDayChoose);
+        this.tablePortionDayCartShop.ver_tabla(this.tblCarritoRaciones, this.listPortionDayChoose == null 
+                ? new ArrayList<>() 
+                : this.listPortionDayChoose);
     }
     
     private void serviceListarCarritoRaciones() throws Exception {
