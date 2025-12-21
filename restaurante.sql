@@ -68,24 +68,31 @@ INSERT INTO `menudia` (`MEND_ID`, `RES_ID`, `MEND_DIASEM`) VALUES
 (1, 1, 'LUNES'),
 (1, 2, 'LUNES'),
 (1, 3, 'LUNES'),
+(1, 4, 'LUNES'),
 (2, 1, 'MARTES'),
 (2, 2, 'MARTES'),
 (2, 3, 'MARTES'),
+(2, 4, 'MARTES'),
 (3, 1, 'MIERCOLES'),
 (3, 2, 'MIERCOLES'),
 (3, 3, 'MIERCOLES'),
+(3, 4, 'MIERCOLES'),
 (4, 1, 'JUEVES'),
 (4, 2, 'JUEVES'),
 (4, 3, 'JUEVES'),
+(4, 4, 'JUEVES'),
 (5, 1, 'VIERNES'),
 (5, 2, 'VIERNES'),
 (5, 3, 'VIERNES'),
+(5, 4, 'VIERNES'),
 (6, 1, 'SABADO'),
 (6, 2, 'SABADO'),
 (6, 3, 'SABADO'),
+(6, 4, 'SABADO'),
 (7, 1, 'DOMINGO'),
 (7, 2, 'DOMINGO'),
 (7, 3, 'DOMINGO');
+(7, 4, 'DOMINGO');
 
 -- --------------------------------------------------------
 
@@ -106,6 +113,7 @@ INSERT INTO `menuespecial` (`MENE_ID`, `RES_ID`) VALUES
 (1, 1),
 (2, 2),
 (3, 3);
+(4, 4);
 
 -- --------------------------------------------------------
 
