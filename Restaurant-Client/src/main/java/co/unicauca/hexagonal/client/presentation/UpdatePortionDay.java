@@ -376,6 +376,8 @@ public class UpdatePortionDay extends JFrame {
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
         this.portionDayCurrent.setImage(null);
         this.txtRuta.setText("sin imagen");
+        this.lblImagen.setIcon(null);
+        this.setInitialValuePhotoPortionDay();
         this.enabledButtonUpdate();
     }//GEN-LAST:event_btnQuitarActionPerformed
 

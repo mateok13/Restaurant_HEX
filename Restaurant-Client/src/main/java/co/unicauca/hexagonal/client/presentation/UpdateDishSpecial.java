@@ -335,6 +335,8 @@ public class UpdateDishSpecial extends JFrame {
     private void btnQuitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarActionPerformed
         this.txtRuta.setText("imagen retirada");
         this.dishSpecialCurrent.setImage(null);
+        this.lblImagen.setIcon(null);
+        this.setInitialValuePathPhotoDishSpecial();
         this.enabledButtonUpdate();
     }//GEN-LAST:event_btnQuitarActionPerformed
 
