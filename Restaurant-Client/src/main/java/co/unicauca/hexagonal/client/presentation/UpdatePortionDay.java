@@ -292,6 +292,7 @@ public class UpdatePortionDay extends JFrame {
         getContentPane().add(pnlPrincipal, java.awt.BorderLayout.CENTER);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFotoActionPerformed
