@@ -161,8 +161,10 @@ public class LoginUser extends JFrame {
         Client us = new ClientCryptography(this.txtNombreUsu.getText(), this.txtContrasenia.getText());
         try {
             Client response = this.clientService.loginClient(us);
-            if (response == null)
+            if (response == null) {
+                this.manageResultIntPort.returnResultErrorGeneric("Error", "Hubo un error con el servidor, si el error persiste contactese con soporte");
                 return;
+            }
 
             this.setVisible(false);
             JFrame mainFrame = null;
